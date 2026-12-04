@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>期末考單字特訓營｜L7 - L9 課本 + All in One</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Google Fonts: Nunito & Noto Sans TC -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'Noto Sans TC', 'sans-serif'],
+          },
+          colors: {
+            dopamine: {
+              bg: '#FFFDF7',
+              dark: '#1E293B',
+              yellow: '#FFE66D',
+              mint: '#4ECDC4',
+              pink: '#FF6B6B',
+              purple: '#845EC2',
+              blue: '#3B82F6',
+            }
+          },
+          boxShadow: {
+            'pop-sm': '2px 2px 0px #1E293B',
+            'pop': '4px 4px 0px #1E293B',
+            'pop-lg': '6px 6px 0px #1E293B',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FFFDF7;
+      background-image: radial-gradient(#CBD5E1 1.2px, transparent 1.2px);
+      background-size: 20px 20px;
+    }
+    .btn-pop {
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-pop:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #1E293B;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="text-dopamine-dark min-h-screen flex flex-col">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b-4 border-dopamine-dark px-4 py-3">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-dopamine-yellow border-2 border-dopamine-dark shadow-pop-sm flex items-center justify-center text-xl">
+          🏆
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-black leading-tight">期末考單字特訓營</h1>
+          <p class="text-xs font-bold text-slate-500">L7 - L9 課本 + All in One</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- 錯題本按鈕 -->
+        <button type="button" id="btn-mistake-drawer" class="btn-pop bg-dopamine-pink text-white font-black text-xs sm:text-sm px-3 py-2 rounded-2xl border-2 border-dopamine-dark shadow-pop-sm flex items-center gap-1.5">
+          <i class="fa-solid fa-book-skull"></i>
+          <span>錯題本</span>
+          <span id="mistake-count-badge" class="bg-dopamine-yellow text-dopamine-dark text-xs font-black px-1.5 py-0.5 rounded-full border border-dopamine-dark">0</span>
+        </button>
+
+        <!-- 登入 / GAS 同步狀態按鈕 -->
+        <button type="button" id="btn-user-profile" class="btn-pop bg-dopamine-blue text-white font-black text-xs sm:text-sm px-3 py-2 rounded-2xl border-2 border-dopamine-dark shadow-pop-sm flex items-center gap-1.5">
+          <i id="sync-status-icon" class="fa-regular fa-user"></i>
+          <span id="user-status-text">未登入</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="flex-1 w-full max-w-xl mx-auto px-4 py-5 flex flex-col gap-4">
+
+    <!-- 1. 課次、題源與關卡題數三層篩選列 -->
+    <section aria-label="篩選課次與題源" class="flex flex-col gap-2.5">
+      <!-- 第一層：課次選擇 -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="filter-bar">
+        <button type="button" data-filter="ALL" class="filter-chip btn-pop shrink-0 bg-dopamine-yellow text-dopamine-dark font-black text-base px-4 py-2 rounded-2xl border-2 border-dopamine-dark shadow-pop-sm">
+          🎲 全部隨機 (<span id="count-ALL">151</span>)
+        </button>
+        <button type="button" data-filter="L7" class="filter-chip btn-pop shrink-0 bg-white text-dopamine-dark font-bold text-base px-4 py-2 rounded-2xl border-2 border-dopamine-dark shadow-pop-sm hover:bg-slate-50">
+          Lesson 7 (<span id="count-L7">50</span>)
+        </button>
+        <button type="button" data-filter="L8" class="filter-chip btn-pop shrink-0 bg-white text-dopamine-dark font-bold text-base px-4 py-2 rounded-2xl border-2 border-dopamine-dark shadow-pop-sm hover:bg-slate-50">
+          Lesson 8 (<span id="count-L8">49</span>)
+        </button>
+        <button type="button" data-filter="L9" class="filter-chip btn-pop shrink-0 bg-white text-dopamine-dark font-bold text-base px-4 py-2 rounded-2xl border-2 border-dopamine-dark shadow-pop-sm hover:bg-slate-50">
+          Lesson 9 (<span id="count-L9">52</span>)
+        </button>
+        <button type="button" data-filter="MISTAKE" class="filter-chip btn-pop shrink-0 bg-purple-100 text-dopamine-dark font-extrabold text-base px-4 py-2 rounded-2xl border-2 border-dopamine-dark shadow-pop-sm">
+          🔥 專攻錯題 (<span id="chip-mistake-count">0</span>)
+        </button>
+      </div>
+
+      <!-- 第二層：自訂題源（全部題源 / 課本例句 / All in One） -->
+      <div id="source-filter-bar" class="grid grid-cols-3 gap-2">
+        <button type="button" data-source="ALL_SRC" class="source-chip btn-pop bg-dopamine-mint text-dopamine-dark font-black text-xs sm:text-sm py-2 px-2 rounded-xl border-2 border-dopamine-dark shadow-pop-sm flex items-center justify-center gap-1">
+          <span>📚 全部題源</span>
+        </button>
+        <button type="button" data-source="TEXTBOOK" class="source-chip btn-pop bg-white text-dopamine-dark font-bold text-xs sm:text-sm py-2 px-2 rounded-xl border-2 border-dopamine-dark shadow-pop-sm hover:bg-slate-50 flex items-center justify-center gap-1">
+          <span>📖 課本例句</span>
+        </button>
+        <button type="button" data-source="AIO" class="source-chip btn-pop bg-white text-dopamine-dark font-bold text-xs sm:text-sm py-2 px-2 rounded-xl border-2 border-dopamine-dark shadow-pop-sm hover:bg-slate-50 flex items-center justify-center gap-1">
+          <span>📝 All in One</span>
+        </button>
+      </div>
+
+      <!-- 第三層：自訂本輪關卡題數 -->
+      <div id="batch-size-bar" class="bg-white/90 rounded-2xl border-2 border-dopamine-dark px-3 py-2 shadow-pop-sm flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs sm:text-sm font-black text-dopamine-dark flex items-center gap-1">
+          <span>🎯 本輪題數：</span>
+        </span>
+        <div class="grid grid-cols-4 gap-1.5 flex-1 max-w-xs">
+          <button type="button" data-batch="10" class="batch-chip btn-pop bg-white text-dopamine-dark font-bold text-xs sm:text-sm py-1.5 rounded-xl border-2 border-dopamine-dark hover:bg-slate-50">
+            10 題
+          </button>
+          <button type="button" data-batch="20" class="batch-chip btn-pop bg-dopamine-yellow text-dopamine-dark font-black text-xs sm:text-sm py-1.5 rounded-xl border-2 border-dopamine-dark">
+            20 題
+          </button>
+          <button type="button" data-batch="30" class="batch-chip btn-pop bg-white text-dopamine-dark font-bold text-xs sm:text-sm py-1.5 rounded-xl border-2 border-dopamine-dark hover:bg-slate-50">
+            30 題
+          </button>
+          <button type="button" data-batch="ALL" class="batch-chip btn-pop bg-white text-dopamine-dark font-bold text-xs sm:text-sm py-1.5 rounded-xl border-2 border-dopamine-dark hover:bg-slate-50">
+            全部
+          </button>
+        </div>
+      </div>
+
+      <!-- 進度條與答對率統計 + 結束並儲存按鈕 -->
+      <div class="bg-white rounded-2xl border-2 border-dopamine-dark p-3 shadow-pop-sm flex flex-col gap-2">
+        <div class="flex flex-wrap justify-between items-center gap-1.5 text-xs sm:text-sm font-extrabold">
+          <span>本輪進度：<span id="progress-current" class="text-dopamine-blue">1</span> / <span id="progress-total">20</span> 題</span>
+          <span class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded-lg border border-dopamine-dark text-xs font-black">
+            題庫探索：<span id="pool-coverage-text">0 / 151</span>
+          </span>
+          <div class="flex items-center gap-2">
+            <span class="text-emerald-600">連勝 🔥 <span id="streak-count">0</span></span>
+            <button type="button" id="btn-end-and-save" class="btn-pop bg-rose-500 hover:bg-rose-600 text-white text-xs font-black px-2.5 py-1 rounded-xl border-2 border-dopamine-dark shadow-pop-sm flex items-center gap-1">
+              <i class="fa-solid fa-flag-checkered"></i>
+              <span>結束並儲存</span>
+            </button>
+          </div>
+        </div>
+        <div class="w-full h-3 bg-slate-100 rounded-full border border-dopamine-dark overflow-hidden">
+          <div id="progress-bar" class="h-full bg-dopamine-mint rounded-full transition-all duration-300" style="width: 5%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 核心答題卡片 (大字體、高對比、手機打字友善) -->
+    <section id="quiz-card-section" aria-label="單字測驗卡片" class="bg-white rounded-3xl border-4 border-dopamine-dark shadow-pop-lg p-5 sm:p-7 flex flex-col gap-5 relative">
+      
+      <!-- 卡片頂部：出處標籤 & 兩段式獨立救命提示按鈕 -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="source-badge" class="inline-flex items-center gap-1.5 bg-dopamine-purple text-white text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-xl border-2 border-dopamine-dark">
+          <i class="fa-solid fa-bookmark"></i>
+          <span id="source-badge-text">L7 課本單字例句</span>
+        </span>
+
+        <!-- 兩個獨立救命按鈕：按了才顯示提示 -->
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-hint-collocation" class="btn-pop bg-dopamine-yellow text-dopamine-dark font-black text-xs sm:text-sm px-3 py-2 rounded-xl border-2 border-dopamine-dark shadow-pop-sm flex items-center gap-1.5">
+            <i class="fa-solid fa-lightbulb text-amber-700"></i>
+            <span>1. 搭配詞提示</span>
+          </button>
+          <button type="button" id="btn-hint-meaning" class="btn-pop bg-orange-200 text-dopamine-dark font-black text-xs sm:text-sm px-3 py-2 rounded-xl border-2 border-dopamine-dark shadow-pop-sm flex items-center gap-1.5">
+            <i class="fa-solid fa-language text-rose-600"></i>
+            <span>2. 單字中文</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 題目英文句子區 -->
+      <div class="bg-amber-50/70 rounded-2xl border-2 border-dashed border-amber-300 p-4 sm:p-5 flex flex-col gap-3">
+        <p id="question-text" class="text-xl sm:text-2xl font-bold leading-relaxed tracking-wide text-dopamine-dark"></p>
+
+        <!-- 救命提示 1 顯示區 (預設 hidden) -->
+        <div id="collocation-hint-box" class="hidden pt-2.5 border-t-2 border-amber-200 flex flex-wrap items-center gap-2">
+          <span class="bg-dopamine-yellow text-dopamine-dark text-xs font-black px-2.5 py-1 rounded-lg border border-dopamine-dark shrink-0">
+            💡 搭配詞線索
+          </span>
+          <span id="collocation-hint-text" class="bg-yellow-200 px-3 py-1 rounded-xl border-2 border-dopamine-dark text-base sm:text-lg font-black text-dopamine-dark tracking-wide"></span>
+        </div>
+
+        <!-- 救命提示 2 顯示區 (預設 hidden) -->
+        <div id="meaning-hint-box" class="hidden pt-2.5 border-t-2 border-amber-200 flex flex-wrap items-center gap-2">
+          <span class="bg-dopamine-pink text-white text-xs font-black px-2.5 py-1 rounded-lg border border-dopamine-dark shrink-0">
+            🔤 目標單字中文
+          </span>
+          <span id="meaning-hint-text" class="text-base sm:text-lg font-black text-rose-700"></span>
+        </div>
+      </div>
+
+      <!-- 手機打字輸入框區 -->
+      <div class="flex flex-col gap-2.5">
+        <label for="answer-input" class="sr-only">請輸入完整英文單字</label>
+        <div class="relative">
+          <input 
+            type="text" 
+            id="answer-input" 
+            autocomplete="off" 
+            autocorrect="off" 
+            autocapitalize="none" 
+            spellcheck="false"
+            inputmode="latin"
+            placeholder="請輸入完整單字..."
+            class="w-full text-2xl sm:text-3xl font-black tracking-wider text-center py-4 px-5 rounded-2xl border-4 border-dopamine-dark bg-slate-50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-dopamine-yellow transition-all"
+          >
+          <!-- 清除輸入按鈕 -->
+          <button type="button" id="btn-clear-input" aria-label="清除輸入" class="absolute right-3.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-600 flex items-center justify-center font-bold">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- 字母數提示與狀態提示 -->
+        <div class="flex justify-between items-center px-1 text-sm font-bold text-slate-500">
+          <span id="letter-clue-text"></span>
+          <span id="typed-length-indicator" class="text-dopamine-blue">已輸入：0 字</span>
+        </div>
+      </div>
+
+      <!-- ==================== 作答結果回饋區 (送出答案後才顯示，含整句翻譯) ==================== -->
+      <!-- 狀態 A：答對綠色顯示 -->
+      <div id="feedback-correct" class="hidden rounded-2xl border-4 border-emerald-700 bg-emerald-100 p-4 flex flex-col gap-2.5">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-500 text-white border-2 border-emerald-800 flex items-center justify-center text-2xl shrink-0">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <div>
+            <p class="text-lg sm:text-xl font-black text-emerald-900">太棒了！拼字完全正確 🎉</p>
+            <p class="text-sm font-bold text-emerald-800">正確答案：<span id="correct-ans-display" class="underline text-base font-black"></span></p>
+          </div>
+        </div>
+        <div class="pt-2 border-t-2 border-emerald-300/80 text-sm sm:text-base font-bold text-emerald-950 flex items-start gap-2">
+          <span class="bg-emerald-600 text-white text-xs font-black px-2 py-0.5 rounded-md shrink-0 mt-0.5">整句翻譯</span>
+          <p id="correct-translation-text"></p>
+        </div>
+      </div>
+
+      <!-- 狀態 B：答錯紅色顯示 -->
+      <div id="feedback-wrong" class="hidden rounded-2xl border-4 border-rose-700 bg-rose-100 p-4 flex flex-col gap-2.5">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-rose-500 text-white border-2 border-rose-800 flex items-center justify-center text-2xl shrink-0">
+            <i class="fa-solid fa-xmark"></i>
+          </div>
+          <div>
+            <p class="text-lg sm:text-xl font-black text-rose-900">差一點點！已加入錯題本 📌</p>
+            <p class="text-sm font-bold text-rose-800">
+              你的輸入：<span id="user-wrong-input" class="line-through mr-2"></span> 
+              正確：<span id="wrong-correct-ans" class="text-base font-black underline text-rose-950"></span>
+            </p>
+            <p id="inflection-warning-text" class="hidden mt-1 text-xs sm:text-sm font-black text-amber-950 bg-amber-200 px-2.5 py-1 rounded-lg border border-amber-700"></p>
+          </div>
+        </div>
+        <div class="pt-2 border-t-2 border-rose-300/80 text-sm sm:text-base font-bold text-rose-950 flex items-start gap-2">
+          <span class="bg-rose-600 text-white text-xs font-black px-2 py-0.5 rounded-md shrink-0 mt-0.5">整句翻譯</span>
+          <p id="wrong-translation-text"></p>
+        </div>
+      </div>
+
+      <!-- 底部主要操作按鈕列 -->
+      <div class="grid grid-cols-3 gap-3 pt-1">
+        <button type="button" id="btn-skip" class="btn-pop col-span-1 bg-slate-200 text-dopamine-dark font-extrabold text-base sm:text-lg py-4 rounded-2xl border-2 border-dopamine-dark shadow-pop">
+          跳過 ⏭️
+        </button>
+        <button type="button" id="btn-submit" class="btn-pop col-span-2 bg-dopamine-mint text-dopamine-dark font-black text-lg sm:text-xl py-4 rounded-2xl border-2 border-dopamine-dark shadow-pop flex items-center justify-center gap-2">
+          <span id="btn-submit-text">送出答案</span>
+          <i id="btn-submit-icon" class="fa-solid fa-paper-plane"></i>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ==================== 2B. 本輪完賽結算小卡片 (預設 hidden) ==================== -->
+    <section id="round-summary-card" aria-label="本輪完賽結算卡片" class="hidden bg-white rounded-3xl border-4 border-dopamine-dark shadow-pop-lg p-6 sm:p-7 flex flex-col gap-5">
+      <div class="flex items-center justify-between border-b-2 border-dashed border-slate-300 pb-4">
+        <div>
+          <span id="summary-cycle-badge" class="inline-block bg-dopamine-yellow text-dopamine-dark text-xs font-black px-3 py-1 rounded-xl border-2 border-dopamine-dark mb-1">
+            🎉 本輪挑戰完成！
+          </span>
+          <h2 id="summary-heading" class="text-2xl sm:text-3xl font-black text-dopamine-dark">本輪完賽成績單</h2>
+        </div>
+        <div class="bg-dopamine-mint border-2 border-dopamine-dark rounded-2xl px-4 py-2.5 text-center shadow-pop-sm">
+          <p class="text-xs font-black text-dopamine-dark">本輪得分</p>
+          <p class="text-3xl sm:text-4xl font-black text-dopamine-dark"><span id="summary-score">100</span><span class="text-base ml-0.5">分</span></p>
+        </div>
+      </div>
+
+      <!-- 雲端儲存完成提示條 -->
+      <div id="summary-save-banner" class="bg-emerald-100 border-2 border-emerald-700 text-emerald-950 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-black flex items-center justify-between gap-2">
+        <span id="summary-save-text">✅ 練習成績與錯題紀錄已即時同步至雲端試算表！</span>
+        <span id="summary-student-tag" class="bg-white px-2.5 py-0.5 rounded-lg border border-emerald-800 text-xs shrink-0"></span>
+      </div>
+
+      <!-- 本輪三大統計數據 -->
+      <div class="grid grid-cols-3 gap-2.5 text-center">
+        <div class="bg-amber-50 rounded-2xl p-3 border-2 border-dopamine-dark">
+          <p class="text-xs font-bold text-slate-500">本輪答對</p>
+          <p id="summary-correct-ratio" class="text-lg sm:text-xl font-black text-emerald-600 mt-0.5">20 / 20 題</p>
+        </div>
+        <div class="bg-amber-50 rounded-2xl p-3 border-2 border-dopamine-dark">
+          <p class="text-xs font-bold text-slate-500">最高連勝</p>
+          <p id="summary-max-streak" class="text-lg sm:text-xl font-black text-rose-500 mt-0.5">🔥 20</p>
+        </div>
+        <div class="bg-amber-50 rounded-2xl p-3 border-2 border-dopamine-dark">
+          <p class="text-xs font-bold text-slate-500">題庫探索進度</p>
+          <p id="summary-pool-progress" class="text-lg sm:text-xl font-black text-dopamine-blue mt-0.5">20 / 151</p>
+        </div>
+      </div>
+
+      <!-- 本輪錯題快覽 -->
+      <div class="bg-slate-50 rounded-2xl border-2 border-dopamine-dark p-4 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-black text-dopamine-dark flex items-center gap-1.5">
+            <i class="fa-solid fa-clipboard-check text-dopamine-pink"></i>
+            <span>本輪需複習單字</span>
+          </h3>
+          <span id="summary-mistake-badge" class="text-xs font-black text-rose-600">0 題</span>
+        </div>
+        <div id="summary-mistake-list" class="flex flex-wrap gap-2 max-h-40 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- 三大行動按鈕 -->
+      <div class="flex flex-col gap-3 pt-1">
+        <button type="button" id="btn-next-batch" class="btn-pop w-full bg-dopamine-yellow text-dopamine-dark font-black text-lg sm:text-xl py-4 rounded-2xl border-2 border-dopamine-dark shadow-pop flex items-center justify-center gap-2">
+          <span id="btn-next-batch-text">🚀 再戰 20 題（優先抽未練過題目）</span>
+        </button>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" id="btn-summary-mistake-drill" class="btn-pop bg-dopamine-pink text-white font-black text-base py-3.5 rounded-2xl border-2 border-dopamine-dark shadow-pop flex items-center justify-center gap-1.5">
+            <span>🔥 立即特訓錯題 (<span id="summary-total-mistakes-count">0</span>)</span>
+          </button>
+          <button type="button" id="btn-summary-switch-lesson" class="btn-pop bg-white text-dopamine-dark font-black text-base py-3.5 rounded-2xl border-2 border-dopamine-dark shadow-pop flex items-center justify-center gap-1.5">
+            <span>📚 切換課次／題源</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 3. 錯題本彈窗 (Mistake Modal) ==================== -->
+  <div id="mistake-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-dopamine-bg w-full max-w-lg rounded-3xl border-4 border-dopamine-dark shadow-pop-lg p-5 sm:p-6 flex flex-col gap-4 max-h-[85vh]">
+      <div class="flex items-center justify-between border-b-2 border-dopamine-dark pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">📓</span>
+          <h2 class="text-xl font-black">我的錯題本 (<span id="mistake-modal-count">0</span>)</h2>
+        </div>
+        <button type="button" id="btn-close-mistake" class="w-9 h-9 rounded-xl bg-slate-200 hover:bg-slate-300 border-2 border-dopamine-dark font-black flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="mistake-list-container" class="flex-1 overflow-y-auto flex flex-col gap-2.5 pr-1">
+        <p class="text-center text-slate-500 font-bold py-8">目前還沒有錯題喔！繼續保持 💪</p>
+      </div>
+
+      <div class="pt-2 border-t-2 border-dopamine-dark flex gap-3">
+        <button type="button" id="btn-start-mistake-drill" class="btn-pop w-full bg-dopamine-pink text-white font-black text-lg py-3.5 rounded-2xl border-2 border-dopamine-dark shadow-pop">
+          🔥 立即特訓所有錯題
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. 學生登入與 GAS 同步彈窗 ==================== -->
+  <div id="login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl border-4 border-dopamine-dark shadow-pop-lg p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b-2 border-dopamine-dark pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🚀</span>
+          <h2 class="text-xl font-black">學生登入（雲端成績同步）</h2>
+        </div>
+        <!-- 未登入前隱藏關閉鈕，強制學生填寫班級座號姓名 -->
+        <button type="button" id="btn-close-login" class="hidden w-9 h-9 rounded-xl bg-slate-200 hover:bg-slate-300 border-2 border-dopamine-dark font-black flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <p id="login-notice-text" class="text-xs sm:text-sm font-bold text-slate-700 bg-amber-50 p-3 rounded-xl border-2 border-amber-300">
+        🔒 <strong>本系統採實名紀錄：</strong>請先完整輸入你的班級、座號與姓名才能開始練習，作答進度與錯題將即時同步給老師！
+      </p>
+
+      <div class="flex flex-col gap-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-black mb-1" for="login-class">班級（如：201）</label>
+            <input type="text" id="login-class" inputmode="numeric" placeholder="201" class="w-full px-4 py-3 rounded-xl border-2 border-dopamine-dark font-black text-lg focus:outline-none focus:ring-2 focus:ring-dopamine-yellow">
+          </div>
+          <div>
+            <label class="block text-sm font-black mb-1" for="login-seat">座號（如：05）</label>
+            <input type="text" id="login-seat" inputmode="numeric" placeholder="05" class="w-full px-4 py-3 rounded-xl border-2 border-dopamine-dark font-black text-lg focus:outline-none focus:ring-2 focus:ring-dopamine-yellow">
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-black mb-1" for="login-student-name">姓名</label>
+          <input type="text" id="login-student-name" placeholder="請輸入真實姓名" class="w-full px-4 py-3 rounded-xl border-2 border-dopamine-dark font-black text-lg focus:outline-none focus:ring-2 focus:ring-dopamine-yellow">
+        </div>
+      </div>
+
+      <p id="login-error-msg" class="hidden text-sm font-black text-rose-600 text-center">⚠️ 請完整填寫班級、座號與姓名喔！</p>
+
+      <div class="bg-slate-100 rounded-2xl p-3 border-2 border-dopamine-dark flex justify-around text-center">
+        <div>
+          <p class="text-xs font-bold text-slate-500">已練習題數</p>
+          <p id="stat-total-answered" class="text-lg font-black text-dopamine-blue">0</p>
+        </div>
+        <div class="border-l border-slate-300"></div>
+        <div>
+          <p class="text-xs font-bold text-slate-500">答對題數</p>
+          <p id="stat-total-correct" class="text-lg font-black text-emerald-600">0</p>
+        </div>
+        <div class="border-l border-slate-300"></div>
+        <div>
+          <p class="text-xs font-bold text-slate-500">雲端同步狀態</p>
+          <p id="stat-sync-label" class="text-xs font-black text-slate-700 mt-1">尚未連線</p>
+        </div>
+      </div>
+
+      <div class="flex gap-2 mt-1">
+        <button type="button" id="btn-manual-sync" class="btn-pop flex-1 bg-dopamine-yellow text-dopamine-dark font-black text-base py-3.5 rounded-2xl border-2 border-dopamine-dark shadow-pop">
+          ☁️ 立即上傳成績
+        </button>
+        <button type="button" id="btn-confirm-login" class="btn-pop flex-1 bg-dopamine-blue text-white font-black text-base py-3.5 rounded-2xl border-2 border-dopamine-dark shadow-pop">
+          儲存並開始
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 完整 L7-L9 151 題題庫與互動邏輯 ==================== -->
+  <script>
+    // =========================================================================
+    // ★ 已綁定期末考專用 Google Apps Script (GAS) 網頁應用程式網址 ★
+    // =========================================================================
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwSrbII_gv5eSkxGrc74V1yht8RaegzTYo6bxaC0Kvo4Dt9sqxtRrayWuw68vrnJuj2/exec";
+
+    // 自訂每輪抽題數上限 (預設 20 題，可切換 10 / 20 / 30 / 'ALL')
+    let customBatchSize = 20;
+    const SEEN_STORAGE_KEY = 'tcssh_final_vocab_seen_ids_v1';
+
+    // L7 - L9 完整 151 題資料 (含課本單字與衍生字例句 + All in One 一、二大題)
+    const QUESTION_BANK = [
+      // ==================== Lesson 7 (50 題：課本 35 題 + All in One 15 題) ====================
+      { id: 1, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'triumph', ans: 'triumph', q: "The soccer team's moment of t_____h came when the final goal was scored.", src: 'L7 課本單字例句', col: 'moment of _____', mean: '勝利；成就 (n.)', trans: '那支足球隊在進了最後一球時，迎來了他們的勝利時刻。' },
+      { id: 2, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'triumph', ans: 'triumph', q: "The success of the pop star's new album is a t_____h over critics who said she would never make great music again.", src: 'L7 課本單字例句', col: 'a _____ over critics', mean: '勝利；成就 (n.)', trans: '那位流行歌手新專輯的成功是對那些說她再也做不出好音樂的評論家的一次勝利。' },
+      { id: 3, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'triumph', ans: 'triumph', q: 'When the actor was presented with the award, he smiled in t_____h and waved to the audience.', src: 'L7 課本單字例句', col: 'smiled in _____ (得意地笑)', mean: '喜悅；得意 (n.)', trans: '當那位演員獲頒獎項時，他得意地笑了，並向觀眾揮手。' },
+      { id: 4, lesson: 'L7', sourceType: 'AIO', word: 'triumph', ans: 'triumph', q: 'About 30,000 fans cheered as their team walked off the field in t_____h after winning the game.', src: 'L7 All in One 一、文意字彙', col: 'walked off the field in _____', mean: '勝利；得意 (n.)', trans: '約三萬名球迷在球隊贏得比賽並凱旋離開球場時歡呼喝采。' },
+      { id: 5, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'apply', ans: 'apply', q: 'To a___y for the job, Mary had to fill out several forms and send them to the company.', src: 'L7 課本單字例句', col: 'to _____ for the job', mean: '申請；報名 (vi.)', trans: 'Mary 為了申請這份工作，必須填寫好幾份表格並寄給這家公司。' },
+      { id: 6, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'application', ans: 'application', q: "In Joy's letter of a_________n, she explained why she wanted to study at the university.", src: 'L7 課本衍生字例句', col: 'letter of _____ (申請信)', mean: '申請；申請書 (n.)', trans: 'Joy 在她的申請信中解釋了她為什麼想在該大學就讀。' },
+      { id: 7, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'application', ans: 'application', q: 'You should fill out your passport a_________n right away in case it takes longer than you expect.', src: 'L7 課本衍生字例句', col: 'fill out your passport _____', mean: '申請書；申請表 (n.)', trans: '你應該立刻填寫你的護照申請表，以免它要花的時間比你預期的更長。' },
+      { id: 8, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'applicant', ans: 'applicant', q: 'A suitable a_______t for the position of manager will be someone with strong leadership and communication skills.', src: 'L7 課本衍生字例句', col: 'A suitable _____ for the position', mean: '申請人；應徵者 (n.)', trans: '適合經理職位的應徵者將是一個具有強大領導力和溝通技巧的人。' },
+      { id: 9, lesson: 'L7', sourceType: 'AIO', word: 'applicant', ans: 'applicants', q: "I'm not surprised that hundreds of a_______ts came to the interview because this job offers a high salary.", src: 'L7 All in One 二、詞類變化', col: 'hundreds of _____ came to the interview (複數)', mean: '申請人；應徵者 (n.)', trans: '我並不驚訝有數百名應徵者前來面試，因為這份工作薪水很高。' },
+      { id: 10, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'instrument', ans: 'instruments', q: 'Harry can play several i_________ts, such as the piano and the trumpet.', src: 'L7 課本單字例句', col: 'play several _____ (複數)', mean: '樂器 (n.)', trans: 'Harry 能演奏好幾種樂器，比如鋼琴和小號。' },
+      { id: 11, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'instrument', ans: 'instruments', q: 'In our testing center, we use many different scientific i_________ts to do our experiments.', src: 'L7 課本單字例句', col: 'scientific _____ (複數)', mean: '儀器；器具 (n.)', trans: '在我們的測試中心，我們使用許多不同的科學儀器來進行我們的實驗。' },
+      { id: 12, lesson: 'L7', sourceType: 'AIO', word: 'instrument', ans: 'instruments', q: "In today's science class, we used various i_________ts like thermometers and microscopes to conduct experiments.", src: 'L7 All in One 一、文意字彙', col: 'used various _____ like thermometers (複數)', mean: '儀器；器具 (n.)', trans: '在今天的自然課上，我們使用溫度計和顯微鏡等各種儀器進行實驗。' },
+      { id: 13, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'somehow', ans: 'somehow', q: 'When Gina lost her keys, her dog s_____w knew exactly where to find them.', src: 'L7 課本單字例句', col: 'her dog _____ knew where...', mean: '以某種方式；不知怎麼地 (adv.)', trans: '當 Gina 弄丟她的鑰匙時，她的狗不知怎麼地準確地知道在哪裡找到它們。' },
+      { id: 14, lesson: 'L7', sourceType: 'AIO', word: 'somehow', ans: 'somehow', q: 'We had a lot of fun at the party, but smoking was allowed there and s_____w ruined our mood.', src: 'L7 All in One 一、文意字彙', col: 'and _____ ruined our mood', mean: '不知怎麼地；莫名地 (adv.)', trans: '我們在派對上玩得很開心，但那裡允許抽菸，不知怎麼地壞了我們的興致。' },
+      { id: 15, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'barely', ans: 'barely', q: 'Justin and Kate could b____y believe their ears when the doctor told them they were going to have twins.', src: 'L7 課本單字例句', col: 'could _____ believe their ears', mean: '幾乎不 (adv.)', trans: '當醫生告訴 Justin 和 Kate 他們將會有雙胞胎時，他們幾乎不敢相信自己的耳朵。' },
+      { id: 16, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'bare', ans: 'bare', q: 'It is traditional in Thailand to enter temples in b__e feet or socks.', src: 'L7 課本衍生字例句', col: 'in _____ feet or socks (赤腳)', mean: '赤裸的 (adj.)', trans: '在泰國，進入寺廟時傳統上要打赤腳或穿襪子。' },
+      { id: 17, lesson: 'L7', sourceType: 'AIO', word: 'barely', ans: 'barely', q: 'Monica was in such a hurry to catch the bus that I b____y had a chance to talk with her.', src: 'L7 All in One 一、文意字彙', col: 'that I _____ had a chance to...', mean: '幾乎不 (adv.)', trans: 'Monica 急著趕公車，所以我幾乎沒有機會跟她說話。' },
+      { id: 18, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'invaluable', ans: 'invaluable', q: "Eric's grandma has a lot of life experience, so her advice is i________e to him.", src: 'L7 課本單字例句', col: 'her advice is _____ to him', mean: '非常寶貴的；無價的 (adj.)', trans: 'Eric 的祖母擁有豐富的人生經驗，所以她的建議對他來說非常寶貴。' },
+      { id: 19, lesson: 'L7', sourceType: 'AIO', word: 'invaluable', ans: 'invaluable', q: 'Wisdom is an i________e gift that can only be gained through experience.', src: 'L7 All in One 一、文意字彙', col: 'an _____ gift', mean: '非常寶貴的；無價的 (adj.)', trans: '智慧是一份無價的禮物，只能透過經驗獲得。' },
+      { id: 20, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'encouragement', ans: 'encouragement', q: "My mom's e___________t helped me feel less nervous before the school play.", src: 'L7 課本單字例句', col: "My mom's _____ helped me...", mean: '鼓勵；鼓舞 (n.)', trans: '我媽媽的鼓勵幫助我在學校戲劇表演前感到不那麼緊張。' },
+      { id: 21, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'encourage', ans: 'encouraged', q: "Sarah's friends e_______ged her to improve her health by jogging every morning and eating more fruit and vegetables.", src: 'L7 課本衍生字例句', col: '_____ her to improve her health (過去式)', mean: '鼓勵 (vt.)', trans: 'Sarah 的朋友們鼓勵她透過每天早上慢跑和多吃水果蔬菜來改善健康。' },
+      { id: 22, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'discourage', ans: 'discouraged', q: "Because Lisa's parents worried about her safety, they d________ged her from staying out late at night.", src: 'L7 課本衍生字例句', col: '_____ her from staying out late (過去式)', mean: '阻止；勸阻 (vt.)', trans: '因為 Lisa 的父母擔心她的安全，他們阻止她晚上在外面待到太晚。' },
+      { id: 23, lesson: 'L7', sourceType: 'AIO', word: 'encourage', ans: 'encouraged', q: 'When Nancy failed the exam, her teacher did not scold her. Instead, he e_______ged her to study harder.', src: 'L7 All in One 二、詞類變化', col: 'he _____ her to study harder (過去式)', mean: '鼓勵 (vt.)', trans: '當 Nancy 考試不及格時，她的老師沒有責罵她，反而鼓勵她更努力讀書。' },
+      { id: 24, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'concert', ans: 'concert', q: 'Tom and Karen went to a classical c_____t to celebrate one year of marriage.', src: 'L7 課本單字例句', col: 'went to a classical _____', mean: '音樂會 (n.)', trans: 'Tom 和 Karen 去參加了一場古典音樂會，以慶祝他們結婚一周年。' },
+      { id: 25, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'receive', ans: 'received', q: 'Andy r_____ed a pair of gloves from his girlfriend as a Christmas gift.', src: 'L7 課本單字例句', col: '_____ a pair of gloves from... (過去式)', mean: '收到；獲得 (vt.)', trans: 'Andy 從他女朋友那裡收到了一雙手套作為聖誕禮物。' },
+      { id: 26, lesson: 'L7', sourceType: 'AIO', word: 'receive', ans: 'receive', q: "I surely remember sending that letter; I don't know why you didn't r_____e it.", src: 'L7 All in One 一、文意字彙', col: "why you didn't _____ it", mean: '收到 (vt.)', trans: '我清楚記得寄出了那封信；我不知道你為什麼沒有收到。' },
+      { id: 27, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'dazzle', ans: 'dazzled', q: 'During his performance, the guitar player d_____led the audience with his unbelievable skills.', src: 'L7 課本單字例句', col: '_____ the audience with his skills (過去式)', mean: '使讚嘆；使傾倒 (vt.)', trans: '在他的表演中，吉他手用他不可思議的技巧讓觀眾讚嘆。' },
+      { id: 28, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'dazzle', ans: 'dazzled', q: 'While Jerry was driving at night, the lights from an oncoming car d_____led him, and he almost had an accident.', src: 'L7 課本單字例句', col: 'the lights _____ him (過去式)', mean: '(強光)使目眩；使眼花 (vt.)', trans: '當 Jerry 在晚上開車時，迎面而來一輛車子的車燈使他目眩，他差點發生意外。' },
+      { id: 29, lesson: 'L7', sourceType: 'AIO', word: 'dazzle', ans: 'dazzled', q: 'Michael Jackson once d_____led millions of people around the globe with his classic moonwalk.', src: 'L7 All in One 一、文意字彙', col: 'once _____ millions of people (過去式)', mean: '使讚嘆；使傾倒 (vt.)', trans: '麥可．傑克森曾以他經典的月球漫步舞步讓全球數百萬人讚嘆傾倒。' },
+      { id: 30, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'potential', ans: 'potential', q: 'With the help of their new coach, the baseball players are able to reach their full p_______l in games.', src: 'L7 課本單字例句', col: 'reach their full _____ in games', mean: '潛力 (n.)', trans: '在新教練的幫助下，這些棒球選手能在比賽中完全發揮他們的潛力。' },
+      { id: 31, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'potential', ans: 'potential', q: 'This report shows that the p_______l for traffic accidents increases on rainy days.', src: 'L7 課本單字例句', col: 'the _____ for traffic accidents', mean: '可能性 (n.)', trans: '這份報告顯示，交通事故在雨天發生的可能性會增加。' },
+      { id: 32, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'potential', ans: 'potential', q: 'Self-driving cars pose p_______l dangers, including technical problems and difficulties in understanding road situations.', src: 'L7 課本衍生字例句', col: 'pose _____ dangers', mean: '潛在的；可能的 (adj.)', trans: '自動駕駛汽車存在潛在的危險，包括技術問題和難以理解道路狀況。' },
+      { id: 33, lesson: 'L7', sourceType: 'AIO', word: 'potential', ans: 'potential', q: 'For students with musical p_______l, schools should offer special classes to help their talent develop.', src: 'L7 All in One 一、文意字彙', col: 'students with musical _____', mean: '潛力 (n.)', trans: '對於具有音樂潛力的學生，學校應該開設特別班級來幫助他們發展才華。' },
+      { id: 34, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'scream', ans: 'screams', q: 'The children let out s_____ms of delight during the roller-coaster ride.', src: 'L7 課本單字例句', col: 'let out _____ of delight (複數)', mean: '尖叫 (n.)', trans: '孩子們在乘坐雲霄飛車時發出了歡樂的尖叫聲。' },
+      { id: 35, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'scream', ans: 'screamed', q: 'Nancy s______med in terror when she was shaken awake by a powerful earthquake in the middle of the night.', src: 'L7 課本衍生字例句', col: '_____ in terror (過去式)', mean: '尖叫 (vi.)', trans: 'Nancy 在半夜被一場強烈地震震醒時，驚恐地尖叫起來。' },
+      { id: 36, lesson: 'L7', sourceType: 'AIO', word: 'scream', ans: 'screamed', q: 'The little boy s______med in fear when a big dog barked at him.', src: 'L7 All in One 二、詞類變化', col: '_____ in fear (過去式)', mean: '尖叫 (vi.)', trans: '當一隻大狗對小男孩吠叫時，他嚇得尖叫起來。' },
+      { id: 37, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'dizzy', ans: 'dizzy', q: 'When my favorite band announced that they were coming to perform in my hometown, I felt d___y with excitement.', src: 'L7 課本單字例句', col: 'felt _____ with excitement', mean: '頭暈目眩的 (adj.)', trans: '當我最喜歡的樂團宣布他們要來我的家鄉表演時，我因興奮而感到暈眩。' },
+      { id: 38, lesson: 'L7', sourceType: 'AIO', word: 'dizzy', ans: 'dizzy', q: "This medicine will make you feel d___y and sleepy, so don't drive after using it.", src: 'L7 All in One 一、文意字彙', col: 'make you feel _____ and sleepy', mean: '頭暈目眩的 (adj.)', trans: '這種藥會讓你感到頭暈想睡，所以服用後請勿開車。' },
+      { id: 39, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'overseas', ans: 'overseas', q: 'After Tina quit her job, she lived o______s in South America for a year to experience life in a different culture.', src: 'L7 課本單字例句', col: 'lived _____ in South America', mean: '在海外；到海外 (adv.)', trans: 'Tina 辭掉工作後，在海外的南美洲生活了一年，體驗不同文化的生活。' },
+      { id: 40, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'overseas', ans: 'overseas', q: 'Many o______s students come to this university to study and make friends from all over the world.', src: 'L7 課本衍生字例句', col: 'Many _____ students', mean: '海外的 (adj.)', trans: '許多海外學生來到這所大學念書，並與來自世界各地的人交朋友。' },
+      { id: 41, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'determination', ans: 'determination', q: 'Kevin showed strong d___________n to improve his swimming skills by taking lessons every week and practicing hard in his free time.', src: 'L7 課本單字例句', col: 'showed strong _____ to improve...', mean: '決心 (n.)', trans: 'Kevin 藉由每週上課和空閒時間努力練習，展現他想提升游泳技術的強烈決心。' },
+      { id: 42, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'determine', ans: 'determine', q: 'The meeting will d_______e when we can start hiring new workers.', src: 'L7 課本衍生字例句', col: 'will _____ when we can start...', mean: '決定；影響 (vt.)', trans: '這場會議將決定我們何時可以開始招募新員工。' },
+      { id: 43, lesson: 'L7', sourceType: 'AIO', word: 'determination', ans: 'determination', q: 'With hard work and d___________n, the young tennis player improved greatly in a short time.', src: 'L7 All in One 一、文意字彙', col: 'With hard work and _____', mean: '決心 (n.)', trans: '憑藉著努力與決心，這位年輕網球選手在短時間內大幅進步。' },
+      { id: 44, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'faith', ans: 'faith', q: 'Although we were losing at halftime, our teacher had f___h in our ability to turn the game around and win.', src: 'L7 課本單字例句', col: 'had _____ in our ability', mean: '信心；信任 (n.)', trans: '儘管我們在中場休息時落後，但我們的老師對我們扭轉局勢並贏得比賽的能力有信心。' },
+      { id: 45, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'faithful', ans: 'faithful', q: 'At their wedding, Nick and Fiona promised to remain f______l to each other forever.', src: 'L7 課本衍生字例句', col: 'remain _____ to each other', mean: '忠誠的；忠實的 (adj.)', trans: '在他們的婚禮上，Nick 和 Fiona 承諾永遠對彼此保持忠誠。' },
+      { id: 46, lesson: 'L7', sourceType: 'AIO', word: 'faithful', ans: 'faithful', q: 'Peter is a f______l friend of mine. He always gives me a hand when I need help.', src: 'L7 All in One 二、詞類變化', col: 'a _____ friend of mine', mean: '忠實的；忠誠的 (adj.)', trans: 'Peter 是我忠實的朋友，當我需要幫助時他總是伸出援手。' },
+      { id: 47, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'pursue', ans: 'pursue', q: 'Harriet practices very hard to p____e her goal of becoming a successful dancer.', src: 'L7 課本單字例句', col: 'to _____ her goal', mean: '追求；從事 (vt.)', trans: 'Harriet 非常努力練習以追求她成為一名成功舞者的目標。' },
+      { id: 48, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'pursue', ans: 'pursued', q: 'The police officers p_____ed the thief through the streets of the city until they caught him.', src: 'L7 課本單字例句', col: '_____ the thief through the streets (過去式)', mean: '追逐；追捕 (vt.)', trans: '警察在城裡的街道上追捕那個小偷，直到他們抓到他。' },
+      { id: 49, lesson: 'L7', sourceType: 'TEXTBOOK', word: 'pursuit', ans: 'pursuit', q: 'Many young people are leaving this poor village in p_____t of a better job.', src: 'L7 課本衍生字例句', col: 'in _____ of a better job', mean: '追求 (n.)', trans: '許多年輕人正離開這個貧窮的村莊以追求更好的工作。' },
+      { id: 50, lesson: 'L7', sourceType: 'AIO', word: 'pursuit', ans: 'pursuit', q: 'My grandfather taught me that the p_____t of knowledge and truth should be a lifelong journey.', src: 'L7 All in One 二、詞類變化', col: 'the _____ of knowledge and truth', mean: '追求 (n.)', trans: '我祖父教導我，追求知識與真理應該是一生的旅程。' },
+
+      // ==================== Lesson 8 (49 題：課本 34 題 + All in One 15 題) ====================
+      { id: 51, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'familiar', ans: 'familiar', q: 'Japanese cartoon characters such as Doraemon, Pikachu, and Totoro are f______r to kids all over the world.', src: 'L8 課本單字例句', col: 'are _____ to kids all over the world', mean: '熟悉的 (adj.)', trans: '日本卡通人物，像是多啦A夢、皮卡丘和龍貓，全世界的小孩子都熟悉。' },
+      { id: 52, lesson: 'L8', sourceType: 'AIO', word: 'familiar', ans: 'familiar', q: "The new guy in the office is not f______r with the copy machine at all. He can't even find the start button.", src: 'L8 All in One 一、文意字彙', col: 'is not _____ with the copy machine', mean: '熟悉的 (adj.)', trans: '辦公室裡的新人對影印機一點也不熟悉，他甚至連啟動鈕都找不到。' },
+      { id: 53, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'urge', ans: 'urge', q: 'Jason had an u__e to change his daily routine, so he went swimming after work instead of going straight home.', src: 'L8 課本單字例句', col: 'had an _____ to change...', mean: '衝動；強烈慾望 (n.)', trans: 'Jason 有一股衝動想改變他的每天例行公事，所以他下班後去游泳，而沒有直接回家。' },
+      { id: 54, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'urge', ans: 'urging', q: "Many people were u____ng the country's leaders to do a better job of helping the homeless.", src: 'L8 課本衍生字例句', col: "were _____ the country's leaders to... (進行式)", mean: '催促；力勸 (vt.)', trans: '許多人催促著這個國家的領導者，在幫助無家可歸的人這方面做得更好。' },
+      { id: 55, lesson: 'L8', sourceType: 'AIO', word: 'urge', ans: 'urge', q: 'Dave is a heavy drinker, and it is hard for him to control his u__e to drink alcohol.', src: 'L8 All in One 一、文意字彙', col: 'control his _____ to drink alcohol', mean: '衝動；慾望 (n.)', trans: 'Dave 是個重度酗酒者，他很難控制自己想喝酒的衝動。' },
+      { id: 56, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'strategy', ans: 'strategy', q: "The salesman's s______y for closing a deal is to describe the features that make his products better than other companies'.", src: 'L8 課本單字例句', col: "The salesman's _____ for closing a deal", mean: '策略 (n.)', trans: '這個業務達成買賣的策略是，描述比其他公司好的產品特色。' },
+      { id: 57, lesson: 'L8', sourceType: 'AIO', word: 'strategy', ans: 'strategy', q: 'If we want to win the baseball game, we have to work out a s______y for handling this situation.', src: 'L8 All in One 一、文意字彙', col: 'work out a _____ for handling...', mean: '策略 (n.)', trans: '如果我們想贏得這場棒球比賽，就必須擬定一個應對此情況的策略。' },
+      { id: 58, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'visible', ans: 'visible', q: 'In the sky there are 9,096 stars that are v_____e to the naked eye.', src: 'L8 課本單字例句', col: 'are _____ to the naked eye', mean: '看得見的 (adj.)', trans: '天空中有 9,096 顆星星是肉眼可以看見的。' },
+      { id: 59, lesson: 'L8', sourceType: 'AIO', word: 'visible', ans: 'visible', q: 'A 21-year-old man cleaned the road signs voluntarily to make them clearly v_____e again and help people drive safely.', src: 'L8 All in One 一、文意字彙', col: 'make them clearly _____ again', mean: '看得見的 (adj.)', trans: '一名 21 歲男子自願清理路標，使它們再次清晰可見，幫助人們安全駕駛。' },
+      { id: 60, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'purchase', ans: 'purchase', q: "Many people like to p______e goods inside international airports because they don't need to pay taxes.", src: 'L8 課本單字例句', col: 'like to _____ goods', mean: '購買 (vt.)', trans: '許多人喜歡在國際機場內購買商品，因為他們不需付稅金。' },
+      { id: 61, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'purchase', ans: 'purchase', q: "It is the café's policy that each customer must make a p______e of at least one food or drink item.", src: 'L8 課本衍生字例句', col: 'make a _____ of at least one item', mean: '購買 (n.)', trans: '這家咖啡廳規定每位顧客至少要購買一樣食品或飲料。' },
+      { id: 62, lesson: 'L8', sourceType: 'AIO', word: 'purchase', ans: 'purchases', q: 'An advantage of using a credit card is that you can charge most p______es without paying for them right away.', src: 'L8 All in One 二、詞類變化', col: 'charge most _____ (複數)', mean: '購買之物；消費 (n.)', trans: '使用信用卡的一個好處是，大部分的消費都可以先記帳而不必立刻付款。' },
+      { id: 63, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'profitable', ans: 'profitable', q: 'The locals that live near this harbor have opened several highly p________e seafood restaurants.', src: 'L8 課本單字例句', col: 'several highly _____ seafood restaurants', mean: '有利潤的；賺錢的 (adj.)', trans: '住在這個港口附近的當地人已經開了幾家高利潤的海產餐廳。' },
+      { id: 64, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'profit', ans: 'profited', q: "The students really p______ted from the teacher's story because they had a good laugh and learned something new.", src: 'L8 課本衍生字例句', col: "_____ from the teacher's story (過去式)", mean: '獲得好處；獲益 (vi.)', trans: '學生們真的從老師的故事中獲得好處，因為他們笑得很開心，而且學到了新東西。' },
+      { id: 65, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'profit', ans: 'profit', q: 'The couple hope to make a p____t by selling their house for much more than they paid for it last year.', src: 'L8 課本衍生字例句', col: 'hope to make a _____', mean: '利潤；獲利 (n.)', trans: '這對夫妻希望能夠以高於去年買屋的房價來賣屋，以獲取利潤。' },
+      { id: 66, lesson: 'L8', sourceType: 'AIO', word: 'profit', ans: 'profits', q: "Mike is happy to see his company's p____ts rising every year.", src: 'L8 All in One 二、詞類變化', col: "his company's _____ rising every year (複數)", mean: '利潤 (n.)', trans: 'Mike 很高興看到他公司的利潤每年都在成長。' },
+      { id: 67, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'similarly', ans: 'similarly', q: 'Many Arctic birds fly south when winter approaches. S_______y, monarch butterflies fly to warmer places during the cold season.', src: 'L8 課本單字例句', col: '_____, monarch butterflies fly...', mean: '同樣地；相似地 (adv.)', trans: '許多極地地區的鳥在冬天來臨時飛往南方。同樣地，帝王斑蝶會在寒冷季節期間飛到比較溫暖的地方。' },
+      { id: 68, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'similar', ans: 'similar', q: 'These two kinds of fish are s_____r in appearance but taste quite different.', src: 'L8 課本衍生字例句', col: 'are _____ in appearance', mean: '相似的 (adj.)', trans: '這兩種魚在外表看起來很相似，但吃起來相當不一樣。' },
+      { id: 69, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'similarity', ans: 'similarity', q: 'When Blake traveled to foreign countries, he noticed the s________y of all people rather than what made them different.', src: 'L8 課本衍生字例句', col: 'noticed the _____ of all people', mean: '相似性；相似處 (n.)', trans: '當 Blake 到外國旅行時，他注意到所有人的相似處，而非什麼使他們相異。' },
+      { id: 70, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'similarity', ans: 'similarities', q: 'One of the s_________ies between Austria and Germany is that the official language of both countries is German.', src: 'L8 課本衍生字例句', col: 'One of the _____ between Austria and Germany (複數)', mean: '相似處 (n.)', trans: '奧地利和德國之間的相似處之一，就是這兩個國家的官方語言都是德語。' },
+      { id: 71, lesson: 'L8', sourceType: 'AIO', word: 'similarity', ans: 'similarity', q: 'The s________y between Tom and his elder brother James is very striking.', src: 'L8 All in One 二、詞類變化', col: 'The _____ between Tom and his elder brother', mean: '相似處 (n.)', trans: 'Tom 和他哥哥 James 之間的相似處非常驚人。' },
+      { id: 72, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'aim', ans: 'aimed', q: 'This picture book is a___ed primarily at children under the age of five.', src: 'L8 課本單字例句', col: 'is _____ primarily at children (被動)', mean: '針對；對象是 (vt.)', trans: '這本繪本主要針對五歲以下的兒童。' },
+      { id: 73, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'aim', ans: 'aim', q: 'The actress likes to watch videos of her performances with the a_m of improving her acting skills.', src: 'L8 課本衍生字例句', col: 'with the _____ of improving...', mean: '目的；目標 (n.)', trans: '這位女演員喜歡觀看她自己演出的影片，目的是改進她的演技。' },
+      { id: 74, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'impulse', ans: 'impulse', q: "Kate bought an expensive pair of shoes on i_____e but later realized she didn't need them.", src: 'L8 課本單字例句', col: 'bought shoes on _____ (衝動之下)', mean: '衝動 (n.)', trans: 'Kate 在衝動之下買了一雙很貴的鞋，但後來了解到她並不需要它們。' },
+      { id: 75, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'impulse', ans: 'impulse', q: "The boy had an i_____e to start laughing in the middle of the teacher's lesson, but he managed to control it.", src: 'L8 課本單字例句', col: 'had an _____ to start laughing', mean: '衝動 (n.)', trans: '這男孩有一股衝動想在老師的課堂中發笑，但他總算控制住沒笑。' },
+      { id: 76, lesson: 'L8', sourceType: 'AIO', word: 'impulse', ans: 'impulse', q: 'When Shelly heard the good news, she had a sudden i_____e to dance in front of all the people.', src: 'L8 All in One 一、文意字彙', col: 'had a sudden _____ to dance', mean: '衝動 (n.)', trans: '當 Shelly 聽到這個好消息時，她突然有股衝動想在眾人面前跳舞。' },
+      { id: 77, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'display', ans: 'displays', q: 'The scooter shop d______ys some of its most popular models on the front sidewalk to attract potential buyers.', src: 'L8 課本單字例句', col: 'The scooter shop _____ some models (三單)', mean: '展示；陳列 (vt.)', trans: '這間機車行在店前的人行道上展示一些最受歡迎的機車車種，以吸引可能的買家。' },
+      { id: 78, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'display', ans: 'display', q: "Some of Picasso's less famous works will be on d_____y at the Museum of Modern Art this spring.", src: 'L8 課本衍生字例句', col: 'will be on _____ (展出中)', mean: '展覽；陳列 (n.)', trans: '今年春天，畢卡索有一些較不知名的作品將會在現代藝術博物館展出。' },
+      { id: 79, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'display', ans: 'display', q: 'A trade fair allows a company to present a public d_____y of the products it hopes to sell.', src: 'L8 課本衍生字例句', col: 'present a public _____ of the products', mean: '展覽；陳列 (n.)', trans: '一個貿易展讓一家公司能夠公開展出其所希望販賣的產品。' },
+      { id: 80, lesson: 'L8', sourceType: 'AIO', word: 'display', ans: 'display', q: 'Over 2,000 valuable Chinese artifacts are on d_____y in the museum right now.', src: 'L8 All in One 二、詞類變化', col: 'are on _____ in the museum (展出中)', mean: '展覽；陳列 (n.)', trans: '目前博物館裡正展出超過兩千件珍貴的中國文物。' },
+      { id: 81, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'offer', ans: 'offer', q: 'The buy-two-get-one-free o___r on all baked items at this bakery will only last until October 31.', src: 'L8 課本單字例句', col: 'The buy-two-get-one-free _____', mean: '特價；優惠 (n.)', trans: '在這間麵包店裡，所有烘焙產品買二送一的特價，將只持續到十月三十一日。' },
+      { id: 82, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'offer', ans: 'offered', q: 'The coach o_____red the best words of encouragement he could think of to each member of the team.', src: 'L8 課本衍生字例句', col: '_____ the best words of encouragement (過去式)', mean: '提供 (vt.)', trans: '這位教練提供了他所能想得到最佳的鼓勵話語給隊上的每位成員。' },
+      { id: 83, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'customer', ans: 'customer', q: 'Mrs. Stewart is used to dealing with angry people because she handles all the c______r complaints for a large store.', src: 'L8 課本單字例句', col: 'handles all the _____ complaints', mean: '顧客；客戶 (n.)', trans: 'Stewart 太太習慣應付生氣的人，因為她為一間大商店處理所有的客訴。' },
+      { id: 84, lesson: 'L8', sourceType: 'AIO', word: 'customer', ans: 'customer', q: 'The salesman allowed his c______r to try out the machine for several days before buying it.', src: 'L8 All in One 一、文意字彙', col: 'allowed his _____ to try out the machine', mean: '顧客；客戶 (n.)', trans: '業務員允許他的顧客在購買前先試用這台機器幾天。' },
+      { id: 85, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'advantage', ans: 'advantage', q: "It would be to the company's a_______e to promote their new product because the public is not familiar with it.", src: 'L8 課本單字例句', col: "to the company's _____ (對公司有利)", mean: '優勢；有利條件 (n.)', trans: '宣傳他們的新產品會對這家公司有利，因為大眾對它還不熟悉。' },
+      { id: 86, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'advantage', ans: 'advantage', q: "Jason's height gave him an a_______e in the high jump competition.", src: 'L8 課本單字例句', col: 'gave him an _____ in the competition', mean: '優勢 (n.)', trans: 'Jason 的身高讓他在跳高比賽上有優勢。' },
+      { id: 87, lesson: 'L8', sourceType: 'AIO', word: 'advantage', ans: 'advantage', q: 'Height is an a_______e in many sports, including basketball, volleyball, and swimming.', src: 'L8 All in One 一、文意字彙', col: 'Height is an _____ in many sports', mean: '優勢 (n.)', trans: '身高在許多運動中是一項優勢，包括籃球、排球和游泳。' },
+      { id: 88, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'eventually', ans: 'eventually', q: 'Raymond failed the GEPT the first time, but he tried again and e________y got an excellent score.', src: 'L8 課本單字例句', col: 'tried again and _____ got...', mean: '最後；終於 (adv.)', trans: 'Raymond 第一次全民英檢沒考過，但他再次嘗試，最後得到很棒的成績。' },
+      { id: 89, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'eventual', ans: 'eventual', q: "Good training and a positive attitude led to Nicole's e______l success as a designer.", src: 'L8 課本衍生字例句', col: "led to Nicole's _____ success", mean: '最後的；最終的 (adj.)', trans: '良好的訓練和正向的態度讓 Nicole 最後成功成為設計師。' },
+      { id: 90, lesson: 'L8', sourceType: 'AIO', word: 'eventually', ans: 'eventually', q: 'None of us have any doubt that Dick will e________y succeed, for he has great talent and works extremely hard.', src: 'L8 All in One 一、文意字彙', col: 'that Dick will _____ succeed', mean: '最後；終究 (adv.)', trans: '我們誰都不懷疑 Dick 最終會成功，因為他很有天賦又極為努力。' },
+      { id: 91, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'trap', ans: 'trap', q: 'When the boy acted like he was crying, the mother fell into his t__p and bought the cookies for him.', src: 'L8 課本單字例句', col: 'fell into his _____ (掉進圈套)', mean: '圈套；陷阱 (n.)', trans: '當這個男孩裝哭時，他媽媽掉進他的圈套而買了餅乾給他。' },
+      { id: 92, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'trap', ans: 'trapped', q: 'A tree that fell in front of the main door t_____ped the people inside the burning building until help arrived.', src: 'L8 課本衍生字例句', col: '_____ the people inside the building (過去式)', mean: '困住 (vt.)', trans: '一棵倒在大門前的樹困住了燃燒的大樓裡的人們，直到救援來到為止。' },
+      { id: 93, lesson: 'L8', sourceType: 'AIO', word: 'trap', ans: 'trapped', q: 'Hundreds of people were t_____ped in the fallen building during the earthquake.', src: 'L8 All in One 二、詞類變化', col: 'were _____ in the fallen building (被動)', mean: '困住 (vt.)', trans: '地震期間有數百人被困在倒塌的大樓裡。' },
+      { id: 94, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'aware', ans: 'aware', q: 'None of the students was a___e that their teacher was actually a famous author.', src: 'L8 課本單字例句', col: 'was _____ that their teacher was...', mean: '知道；意識到 (adj.)', trans: '沒有一位學生知道他們的老師事實上是一位有名的作家。' },
+      { id: 95, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'awareness', ans: 'awareness', q: 'The main aim of World AIDS Day is to raise our a_______s of AIDS.', src: 'L8 課本衍生字例句', col: 'raise our _____ of AIDS', mean: '意識；認識 (n.)', trans: '世界愛滋病日最主要的目標是要提升我們對愛滋病的認識。' },
+      { id: 96, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'awareness', ans: 'awareness', q: 'Although there is a growing environmental a_______s in the world, many people continue to ruin the planet out of selfishness.', src: 'L8 課本衍生字例句', col: 'growing environmental _____', mean: '意識；認識 (n.)', trans: '儘管世上的環保意識日益增長，許多人因為自私而繼續破壞這個星球。' },
+      { id: 97, lesson: 'L8', sourceType: 'AIO', word: 'aware', ans: 'aware', q: 'The team are a___e of the problem they are facing and are trying hard to deal with it.', src: 'L8 All in One 一、文意字彙', col: 'are _____ of the problem', mean: '意識到；知道 (adj.)', trans: '團隊意識到他們正面臨的問題，並正努力處理它。' },
+      { id: 98, lesson: 'L8', sourceType: 'TEXTBOOK', word: 'clever', ans: 'clever', q: "The teacher was really impressed with the students' c____r ideas in their reports.", src: 'L8 課本單字例句', col: "the students' _____ ideas", mean: '聰明的；巧思的 (adj.)', trans: '老師對於學生們報告裡聰明的點子印象非常深刻。' },
+      { id: 99, lesson: 'L8', sourceType: 'AIO', word: 'clever', ans: 'clever', q: 'Tina always comes up with c____r ideas to help her clients solve their difficulties.', src: 'L8 All in One 一、文意字彙', col: 'comes up with _____ ideas', mean: '聰明的 (adj.)', trans: 'Tina 總是能想出聰明的點子來幫助她的客戶解決困難。' },
+
+      // ==================== Lesson 9 (52 題：課本 37 題 + All in One 15 題) ====================
+      { id: 100, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'detailed', ans: 'detailed', q: 'The art college students were asked to write a d______d description of their favorite work of art.', src: 'L9 課本單字例句', col: 'write a _____ description of...', mean: '詳細的；細緻的 (adj.)', trans: '這些藝術學院的學生被要求對於他們最喜愛的藝術作品寫一份詳細的描述。' },
+      { id: 101, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'detail', ans: 'details', q: 'Zushi Temple in Sanxia, New Taipei City is famous for the d____ls on its walls and roofs.', src: 'L9 課本衍生字例句', col: 'famous for the _____ on its walls (複數)', mean: '細節 (n.)', trans: '新北市三峽的祖師廟以其牆上以及屋頂上的細節而聞名。' },
+      { id: 102, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'detail', ans: 'detail', q: 'The weather expert explained in d____l why he expected the next day to be very cool.', src: 'L9 課本衍生字例句', col: 'explained in _____ (詳細地)', mean: '細節 (n.)', trans: '氣象專家詳細地解釋為什麼他預期隔天會變得很涼爽。' },
+      { id: 103, lesson: 'L9', sourceType: 'AIO', word: 'detailed', ans: 'detailed', q: "This satellite takes such d______d pictures of the ground that you can see people's faces in them.", src: 'L9 All in One 一、文意字彙', col: 'such _____ pictures of the ground', mean: '詳細的；精細的 (adj.)', trans: '這顆衛星拍攝的地面照片如此精細，你甚至能在裡面看到人們的臉孔。' },
+      { id: 104, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'mess', ans: 'mess', q: 'A week after the typhoon left the country, many areas were in a m__s.', src: 'L9 課本單字例句', col: 'were in a _____ (一片凌亂)', mean: '凌亂；髒亂 (n.)', trans: '在這個颱風遠離這個國家一週後，許多地區一片凌亂。' },
+      { id: 105, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'messy', ans: 'messy', q: "The teacher refused to accept Brian's report because his handwriting was too m___y.", src: 'L9 課本衍生字例句', col: 'his handwriting was too _____', mean: '凌亂的；髒亂的 (adj.)', trans: '這個老師拒絕收 Brian 的報告，因為他的字跡實在是太亂了。' },
+      { id: 106, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'express', ans: 'express', q: 'Lady Gaga uses music to e_____s her view that people are different but equal.', src: 'L9 課本單字例句', col: 'uses music to _____ her view', mean: '表達 (vt.)', trans: 'Lady Gaga 用音樂來表達她認為人們生而不同但同為平等的觀點。' },
+      { id: 107, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'expression', ans: 'expression', q: 'Freedom of e________n means that we can say anything, but this should not include words that harm others.', src: 'L9 課本衍生字例句', col: 'Freedom of _____ (言論表達自由)', mean: '表達 (n.)', trans: '言論表達的自由意味著我們可以說任何話，但這並不應該包含會傷害他人的字眼。' },
+      { id: 108, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'expression', ans: 'expression', q: 'David wrote a poem as an e________n of his love for his mother on her birthday.', src: 'L9 課本衍生字例句', col: 'as an _____ of his love', mean: '表達 (n.)', trans: 'David 寫了一首詩，在媽媽的生日那天表達他對她的愛。' },
+      { id: 109, lesson: 'L9', sourceType: 'AIO', word: 'express', ans: 'expressed', q: 'Julie e______sed surprise when I told her Jimmy was coming to visit us this afternoon.', src: 'L9 All in One 一、文意字彙', col: '_____ surprise (過去式)', mean: '表達 (vt.)', trans: '當我告訴 Julie 說 Jimmy 今天下午要來拜訪我們時，她表達了驚訝。' },
+      { id: 110, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'opinion', ans: 'opinion', q: "In Cassandra's o_____n, borrowing books from the library is smarter than buying them because we usually only read them once.", src: 'L9 課本單字例句', col: "In Cassandra's _____ (依……之見)", mean: '想法；意見 (n.)', trans: '依 Cassandra 之見，從圖書館借書比去買書還要聰明，因為我們通常只會看一遍。' },
+      { id: 111, lesson: 'L9', sourceType: 'AIO', word: 'opinion', ans: 'opinions', q: 'The two countries failed to reach an agreement because they held different o_____ns on economic issues.', src: 'L9 All in One 一、文意字彙', col: 'held different _____ on economic issues (複數)', mean: '意見；看法 (n.)', trans: '這兩個國家未能達成協議，因為他們在經濟議題上抱持不同的意見。' },
+      { id: 112, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'contrast', ans: 'contrasted', q: "The video c_______ted a picture of a heavy smoker's lungs with that of a non-smoker's to discourage people from smoking.", src: 'L9 課本單字例句', col: '_____ A with B (過去式)', mean: '對比；對照 (vt.)', trans: '這支影片將老菸槍的肺的圖片和不抽菸的人的圖片做了一個對比，以勸阻人們不要吸菸。' },
+      { id: 113, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'contrast', ans: 'contrasts', q: 'There are many c______ts between my two favorite movies; one is a light musical and the other is a serious drama.', src: 'L9 課本衍生字例句', col: 'There are many _____ between... (複數)', mean: '對比；差異 (n.)', trans: '兩部我最喜歡的電影間有許多對比；一部是輕鬆的音樂劇，而另一部則是嚴肅的劇情片。' },
+      { id: 114, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'contrast', ans: 'contrast', q: 'In c______t with regular scooters, which use gasoline, Gogoro scooters run on electricity, so they are environmentally friendly.', src: 'L9 課本衍生字例句', col: 'In _____ with regular scooters (與……相比)', mean: '對比；對照 (n.)', trans: '和一般使用汽油的機車相比，Gogoro 摩托車是用電驅動的，所以它們是環保的。' },
+      { id: 115, lesson: 'L9', sourceType: 'AIO', word: 'contrast', ans: 'contrast', q: "Andy's politeness is in sharp c______t to his brother's rude behavior. They're so different from each other.", src: 'L9 All in One 二、詞類變化', col: 'in sharp _____ to... (形成強烈對比)', mean: '對比 (n.)', trans: 'Andy 的有禮貌與他弟弟的粗魯行為形成強烈對比，他們彼此截然不同。' },
+      { id: 116, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'horror', ans: 'horror', q: "It's difficult for most of us to imagine the h____r of war because we haven't experienced it ourselves.", src: 'L9 課本單字例句', col: 'imagine the _____ of war', mean: '可怕；恐怖 (n.)', trans: '對於大部分的我們而言，要想像戰爭的可怕其實是困難的，因為我們從來沒有自己經歷過。' },
+      { id: 117, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'horror', ans: 'horror', q: 'The kids watched in h____r as the lions tore the deer to pieces on a wildlife TV show.', src: 'L9 課本單字例句', col: 'watched in _____ (驚恐地看著)', mean: '恐懼 (n.)', trans: '孩子們很害怕地看著野生動物電視節目中，獅子們把鹿撕成碎塊。' },
+      { id: 118, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'horrible', ans: 'horrible', q: 'The whole world was shocked by the h______e news that the World Trade Center in New York was under attack.', src: 'L9 課本衍生字例句', col: 'shocked by the _____ news', mean: '可怕的；令人害怕的 (adj.)', trans: '全世界因為紐約的世貿中心遭受到攻擊的恐怖新聞而感到震驚。' },
+      { id: 119, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'horrify', ans: 'horrified', q: 'It h______ied Orlando to find out how much garbage is floating around in the ocean.', src: 'L9 課本衍生字例句', col: 'It _____ Orlando to find out... (過去式)', mean: '使人恐懼；驚嚇 (vt.)', trans: '發現到有多少垃圾正漂浮在海洋各處時，Orlando 感到驚嚇。' },
+      { id: 120, lesson: 'L9', sourceType: 'AIO', word: 'horror', ans: 'horror', q: 'Patty looked with h____r at the giant snake on the road.', src: 'L9 All in One 一、文意字彙', col: 'looked with _____ at the giant snake', mean: '恐懼 (n.)', trans: 'Patty 驚恐地看著路上的那條巨蛇。' },
+      { id: 121, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'innocence', ans: 'innocence', q: 'The salesman was good at getting customers to buy his products because he had a look of i_______e.', src: 'L9 課本單字例句', col: 'had a look of _____', mean: '無辜；純真 (n.)', trans: '這個業務員很擅長讓顧客們購買他的產品，因為他有一個純真的外表。' },
+      { id: 122, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'innocent', ans: 'innocent', q: "The young travelers were so i______t that they didn't realize they needed to lock their hotel room.", src: 'L9 課本衍生字例句', col: 'were so _____ that...', mean: '無辜的；純真的 (adj.)', trans: '年輕的旅行者是如此的天真，以致於他們不了解他們必須把旅館房間上鎖。' },
+      { id: 123, lesson: 'L9', sourceType: 'AIO', word: 'innocent', ans: 'innocent', q: 'I tried to prove to the police that I was i______t of the crime by providing an alibi.', src: 'L9 All in One 二、詞類變化', col: 'was _____ of the crime (無辜的)', mean: '無辜的；清白的 (adj.)', trans: '我試圖提供不在場證明向警方證實自己是清白的。' },
+      { id: 124, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'violence', ans: 'violence', q: 'Most people would agree that the use of v______e against children is not right in any situation.', src: 'L9 課本單字例句', col: 'the use of _____ against children', mean: '暴力 (n.)', trans: '多數人同意不管在任何情況下用暴力來對孩子就是不對的。' },
+      { id: 125, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'violent', ans: 'violent', q: 'The football player was removed from the game due to his repeated v_____t behavior on the field.', src: 'L9 課本衍生字例句', col: 'repeated _____ behavior', mean: '暴力的 (adj.)', trans: '這位足球員因為在球場上一再出現暴力行為，而被從比賽中剔除。' },
+      { id: 126, lesson: 'L9', sourceType: 'AIO', word: 'violence', ans: 'violence', q: 'Many parents do not want their children to watch movies that contain too much v______e.', src: 'L9 All in One 一、文意字彙', col: 'movies that contain too much _____', mean: '暴力 (n.)', trans: '許多父母不希望孩子觀看含有太多暴力的電影。' },
+      { id: 127, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'visual', ans: 'visual', q: 'Debra loves all kinds of v____l arts, including pottery, paintings, drawings, and films.', src: 'L9 課本單字例句', col: 'all kinds of _____ arts', mean: '視覺的 (adj.)', trans: 'Debra 喜歡各式各樣的視覺藝術，包括陶藝、油畫、圖畫和電影。' },
+      { id: 128, lesson: 'L9', sourceType: 'AIO', word: 'visual', ans: 'visual', q: "The movie's dialogue was dull, but the v____l effects were amazing.", src: 'L9 All in One 一、文意字彙', col: 'the _____ effects were amazing (視覺效果)', mean: '視覺的 (adj.)', trans: '這部電影的對白很無聊，但視覺效果非常驚人。' },
+      { id: 129, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'pollution', ans: 'pollution', q: 'This machine can check the level of air p_______n in your apartment and help reduce it.', src: 'L9 課本單字例句', col: 'the level of air _____', mean: '汙染 (n.)', trans: '這個機器可以檢查出在你的公寓裡空氣汙染的程度，並且幫助降低它。' },
+      { id: 130, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'pollute', ans: 'polluting', q: 'The seaside factory was p_______ng the ocean with poisonous chemicals.', src: 'L9 課本衍生字例句', col: 'was _____ the ocean with chemicals (進行式)', mean: '汙染 (vt.)', trans: '那間海邊的工廠正用有毒的化學物質汙染著海洋。' },
+      { id: 131, lesson: 'L9', sourceType: 'AIO', word: 'pollute', ans: 'pollute', q: 'If we continue to p_____e the environment we live in, it will soon influence our health.', src: 'L9 All in One 二、詞類變化', col: 'continue to _____ the environment', mean: '汙染 (vt.)', trans: '如果我們繼續汙染我們居住的環境，很快就會影響我們的健康。' },
+      { id: 132, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'permission', ans: 'permission', q: 'Excuse me, sir. You need to get special p________n for the video camera in the museum.', src: 'L9 課本單字例句', col: 'get special _____ for...', mean: '許可；准許 (n.)', trans: '對不起，先生。在這個博物館裡你需要特別的許可才能使用攝影機。' },
+      { id: 133, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'permit', ans: 'permitted', q: 'When the seat belt signs are on, passengers on the airplane are not p_______ted to stand up.', src: 'L9 課本衍生字例句', col: 'are not _____ to stand up (被動)', mean: '許可；准許 (vt.)', trans: '當繫上安全帶的警示燈亮起時，飛機上的乘客不被允許站起來。' },
+      { id: 134, lesson: 'L9', sourceType: 'AIO', word: 'permit', ans: 'permitted', q: "My dad p_______ted me to use his iPad today because he didn't need it for his work.", src: 'L9 All in One 二、詞類變化', col: 'My dad _____ me to use his iPad (過去式)', mean: '許可；准許 (vt.)', trans: '我爸爸今天允許我用他的 iPad，因為他工作上不需要用到。' },
+      { id: 135, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'effort', ans: 'effort', q: 'Cassandra put a lot of e____t into her science project and her teacher praised it in the end.', src: 'L9 課本單字例句', col: 'put a lot of _____ into her project', mean: '努力 (n.)', trans: 'Cassandra 很努力地做她的科學作業，且最後老師稱讚它。' },
+      { id: 136, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'effort', ans: 'effort', q: 'The father made an e____t to get home in time for dinner, but he was still late.', src: 'L9 課本單字例句', col: 'made an _____ to get home in time', mean: '努力 (n.)', trans: '這個爸爸努力及時回到家吃晚餐，但是他仍然晚到家。' },
+      { id: 137, lesson: 'L9', sourceType: 'AIO', word: 'effort', ans: 'effort', q: "If you don't put in enough e____t, you won't learn a foreign language.", src: 'L9 All in One 一、文意字彙', col: "don't put in enough _____", mean: '努力 (n.)', trans: '如果你不投入足夠的努力，就學不好一門外語。' },
+      { id: 138, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'community', ans: 'communities', q: 'Leaders of various local c_________ies are meeting today to express their ideas about how to clean up their streets.', src: 'L9 課本單字例句', col: 'Leaders of various local _____ (複數)', mean: '社區 (n.)', trans: '許多當地社區的領導者今天將聚在一起，來表達關於如何把他們的街道清理乾淨的想法。' },
+      { id: 139, lesson: 'L9', sourceType: 'AIO', word: 'community', ans: 'community', q: "The man just moved to our c_______y a week ago, so I don't know him very well.", src: 'L9 All in One 一、文意字彙', col: 'moved to our _____ a week ago', mean: '社區 (n.)', trans: '這名男子一週前才剛搬到我們社區，所以我對他還不是很熟。' },
+      { id: 140, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'associate', ans: 'associate', q: 'Most people in Taiwan a_______e Beethoven\'s "For Elise" with the coming of the garbage truck.', src: 'L9 課本單字例句', col: '_____ A with B (將……聯想在一起)', mean: '聯想 (vt.)', trans: '在臺灣大部分的人都會把貝多芬的〈給愛麗絲〉和垃圾車的到來聯想在一起。' },
+      { id: 141, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'association', ans: 'association', q: 'In order to read, a person must be able to make an a_________n between letters and the sounds they represent.', src: 'L9 課本衍生字例句', col: 'make an _____ between letters and sounds', mean: '聯想 (n.)', trans: '為了能閱讀，一個人必須能把字母和它們所代表的音做聯想。' },
+      { id: 142, lesson: 'L9', sourceType: 'AIO', word: 'associate', ans: 'associates', q: 'A good learner often a________tes what he is learning with what he already knows.', src: 'L9 All in One 一、文意字彙', col: 'often _____ what he is learning with... (三單)', mean: '聯想 (vt.)', trans: '好的學習者經常將正在學的東西與已知的事物聯想在一起。' },
+      { id: 143, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'criminal', ans: 'criminal', q: 'Studies show that better education can lead to a drop in c______l behavior.', src: 'L9 課本單字例句', col: 'a drop in _____ behavior', mean: '犯罪的 (adj.)', trans: '研究顯示，較好的教育可以導致犯罪行為的降低。' },
+      { id: 144, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'criminal', ans: 'criminal', q: 'The police are searching the community for a c______l who just beat up two people for no reason.', src: 'L9 課本衍生字例句', col: 'searching the community for a _____', mean: '罪犯 (n.)', trans: '警方正在這個社區搜查，尋找一位無緣無故就毆打了兩個人的罪犯。' },
+      { id: 145, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'crime', ans: 'crime', q: 'Taiwan has one of the lowest rates of violent c___e in the world.', src: 'L9 課本衍生字例句', col: 'lowest rates of violent _____', mean: '犯罪行為 (n.)', trans: '臺灣的暴力犯罪率是全世界最低的國家之一。' },
+      { id: 146, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'crime', ans: 'crime', q: 'If you commit a c___e, you may have trouble getting a passport in the future.', src: 'L9 課本衍生字例句', col: 'commit a _____ (犯罪)', mean: '犯罪行為 (n.)', trans: '如果你犯了罪，你在未來申請護照可能很難。' },
+      { id: 147, lesson: 'L9', sourceType: 'AIO', word: 'criminal', ans: 'criminal', q: 'The news report said a dangerous c______l had just escaped from prison.', src: 'L9 All in One 一、文意字彙', col: 'a dangerous _____ had escaped from prison', mean: '罪犯 (n.)', trans: '新聞報導說一名危險的罪犯剛越獄逃跑。' },
+      { id: 148, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'destructive', ans: 'destructive', q: 'It is hard for most people to imagine the d_________e power of modern bombs.', src: 'L9 課本單字例句', col: 'the _____ power of modern bombs', mean: '破壞性的；毀滅性的 (adj.)', trans: '對大部分人來說，很難想像現代的炸彈所具有的毀滅性力量。' },
+      { id: 149, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'destroy', ans: 'destroyed', q: "The strong winds completely d_______yed the wooden fence around the farmer's land.", src: 'L9 課本衍生字例句', col: 'completely _____ the wooden fence (過去式)', mean: '破壞；毀滅 (vt.)', trans: '強風完全破壞了這位農夫的土地周圍的木圍欄。' },
+      { id: 150, lesson: 'L9', sourceType: 'TEXTBOOK', word: 'destruction', ans: 'destruction', q: 'According to this report, air pollution could result in the d_________n of many ancient pieces of art someday.', src: 'L9 課本衍生字例句', col: 'result in the _____ of many ancient pieces', mean: '破壞；毀滅 (n.)', trans: '根據這篇報導，空氣汙染有一天可能會造成許多古代藝術作品的破壞。' },
+      { id: 151, lesson: 'L9', sourceType: 'AIO', word: 'destruction', ans: 'destruction', q: 'A strong typhoon knocked down several buildings and caused d_________n throughout the town.', src: 'L9 All in One 二、詞類變化', col: 'caused _____ throughout the town', mean: '破壞；毀滅 (n.)', trans: '一場強烈颱風吹倒了幾棟建築物，並在全鎮造成破壞。' }
+    ];
+
+    // 狀態管理與學生登入資訊
+    let currentFilter = 'ALL';
+    let currentSourceFilter = 'ALL_SRC';
+    let activeDeck = [];
+    let currentIndex = 0;
+    let streak = 0;
+    let totalAnswered = 0;
+    let totalCorrect = 0;
+    let isChecked = false;
+    let mistakes = [];
+    let currentQuestionHintUsed = { col: false, mean: false };
+
+    // 本輪統計追蹤
+    let roundAnswered = 0;
+    let roundCorrect = 0;
+    let roundMaxStreak = 0;
+    let roundMistakes = [];
+    let cycleResetNotice = false;
+
+    // 智慧不重複題號紀錄 (依 "課次_題源" 分別記憶已練過的題目 ID)
+    let seenTracker = {};
+
+    try {
+      const savedSeen = localStorage.getItem(SEEN_STORAGE_KEY);
+      if (savedSeen) {
+        seenTracker = JSON.parse(savedSeen) || {};
+      }
+    } catch (e) {
+      // 忽略 localStorage 讀取限制
+    }
+
+    function saveSeenTracker() {
+      try {
+        localStorage.setItem(SEEN_STORAGE_KEY, JSON.stringify(seenTracker));
+      } catch (e) {
+        // 忽略寫入限制
+      }
+    }
+
+    let studentUser = {
+      classNum: '',
+      seatNum: '',
+      name: '',
+      isLoggedIn: false
+    };
+
+    // DOM 元素
+    const quizCardSection = document.getElementById('quiz-card-section');
+    const roundSummaryCard = document.getElementById('round-summary-card');
+    const answerInput = document.getElementById('answer-input');
+    const typedLength = document.getElementById('typed-length-indicator');
+    const clearBtn = document.getElementById('btn-clear-input');
+    const submitBtn = document.getElementById('btn-submit');
+    const submitBtnText = document.getElementById('btn-submit-text');
+    const submitBtnIcon = document.getElementById('btn-submit-icon');
+    const skipBtn = document.getElementById('btn-skip');
+    const feedbackCorrect = document.getElementById('feedback-correct');
+    const feedbackWrong = document.getElementById('feedback-wrong');
+    const mistakeBadge = document.getElementById('mistake-count-badge');
+    const chipMistakeCount = document.getElementById('chip-mistake-count');
+    const mistakeModalCount = document.getElementById('mistake-modal-count');
+    const mistakeListContainer = document.getElementById('mistake-list-container');
+
+    // 洗牌函數
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // 雙層篩選取得母題庫 (課次 + 題源)
+    function getFullPool(lessonType, srcType) {
+      let base = lessonType === 'MISTAKE' ? mistakes : QUESTION_BANK;
+      if (lessonType !== 'ALL' && lessonType !== 'MISTAKE') {
+        base = base.filter(item => item.lesson === lessonType);
+      }
+      if (srcType !== 'ALL_SRC') {
+        base = base.filter(item => item.sourceType === srcType);
+      }
+      return base;
+    }
+
+    // 更新上方各課次按鈕上的題數顯示
+    function updateFilterCountsUI() {
+      const elAll = document.getElementById('count-ALL');
+      const elL7 = document.getElementById('count-L7');
+      const elL8 = document.getElementById('count-L8');
+      const elL9 = document.getElementById('count-L9');
+      if (elAll) elAll.textContent = getFullPool('ALL', currentSourceFilter).length;
+      if (elL7) elL7.textContent = getFullPool('L7', currentSourceFilter).length;
+      if (elL8) elL8.textContent = getFullPool('L8', currentSourceFilter).length;
+      if (elL9) elL9.textContent = getFullPool('L9', currentSourceFilter).length;
+      if (chipMistakeCount) chipMistakeCount.textContent = getFullPool('MISTAKE', currentSourceFilter).length;
+    }
+
+    // 更新上方題庫探索進度徽章
+    function updatePoolCoverageUI() {
+      const covEl = document.getElementById('pool-coverage-text');
+      if (!covEl) return;
+
+      const fullPool = getFullPool(currentFilter, currentSourceFilter);
+      if (currentFilter === 'MISTAKE') {
+        covEl.textContent = `${fullPool.length} / ${fullPool.length}`;
+        return;
+      }
+
+      const scopeKey = `${currentFilter}_${currentSourceFilter}`;
+      const seenList = seenTracker[scopeKey] || [];
+      covEl.textContent = `${Math.min(seenList.length, fullPool.length)} / ${fullPool.length}`;
+    }
+
+    // 取得目前範圍的目標題數
+    function getEffectiveBatchSize(poolLength) {
+      if (customBatchSize === 'ALL') return poolLength;
+      return Math.min(Number(customBatchSize) || 20, poolLength);
+    }
+
+    // 方案 A：雙層篩選 + 自訂題數 + 智慧不重複抽題
+    function buildDeck(lessonType = currentFilter, srcType = currentSourceFilter) {
+      currentFilter = lessonType;
+      currentSourceFilter = srcType;
+      updateFilterChipStyles();
+      updateSourceChipStyles();
+      updateBatchChipStyles();
+      updateFilterCountsUI();
+
+      // 切換回作答卡片、隱藏結算卡
+      quizCardSection.classList.remove('hidden');
+      roundSummaryCard.classList.add('hidden');
+
+      roundAnswered = 0;
+      roundCorrect = 0;
+      roundMaxStreak = 0;
+      roundMistakes = [];
+      cycleResetNotice = false;
+
+      const fullPool = getFullPool(lessonType, srcType);
+
+      if (lessonType === 'MISTAKE') {
+        const targetSize = getEffectiveBatchSize(fullPool.length);
+        activeDeck = fullPool.length === 0 ? [] : shuffleArray(fullPool).slice(0, targetSize);
+      } else if (fullPool.length === 0) {
+        activeDeck = [];
+      } else {
+        const scopeKey = `${lessonType}_${srcType}`;
+        let seenList = seenTracker[scopeKey] || [];
+
+        // 篩選出尚未考過的題目
+        let unseenPool = fullPool.filter(q => !seenList.includes(q.id));
+
+        // 若未考過的題目為 0，代表整輪題庫已經 100% 刷完一輪，重置紀錄重新洗牌
+        if (unseenPool.length === 0) {
+          seenTracker[scopeKey] = [];
+          seenList = [];
+          unseenPool = [...fullPool];
+          cycleResetNotice = true;
+        }
+
+        const shuffledUnseen = shuffleArray(unseenPool);
+        const targetSize = getEffectiveBatchSize(fullPool.length);
+
+        if (shuffledUnseen.length >= targetSize) {
+          activeDeck = shuffledUnseen.slice(0, targetSize);
+        } else {
+          const needed = targetSize - shuffledUnseen.length;
+          const seenPool = shuffleArray(fullPool.filter(q => seenList.includes(q.id)));
+          activeDeck = [...shuffledUnseen, ...seenPool.slice(0, needed)];
+          cycleResetNotice = true;
+        }
+      }
+
+      currentIndex = 0;
+      updatePoolCoverageUI();
+      renderCurrentQuestion();
+    }
+
+    // 更新第一層（課次）按鈕高亮狀態
+    function updateFilterChipStyles() {
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        const filter = btn.getAttribute('data-filter');
+        if (filter === currentFilter) {
+          btn.className = 'filter-chip btn-pop shrink-0 bg-dopamine-yellow text-dopamine-dark font-black text-base px-4 py-2 rounded-2xl border-2 border-dopamine-dark shadow-pop-sm';
+        } else if (filter === 'MISTAKE') {
+          btn.className = 'filter-chip btn-pop shrink-0 bg-purple-100 text-dopamine-dark font-extrabold text-base px-4 py-2 rounded-2xl border-2 border-dopamine-dark shadow-pop-sm hover:bg-purple-200';
+        } else {
+          btn.className = 'filter-chip btn-pop shrink-0 bg-white text-dopamine-dark font-bold text-base px-4 py-2 rounded-2xl border-2 border-dopamine-dark shadow-pop-sm hover:bg-slate-50';
+        }
+      });
+    }
+
+    // 更新第二層（題源）按鈕高亮狀態
+    function updateSourceChipStyles() {
+      document.querySelectorAll('.source-chip').forEach(btn => {
+        const src = btn.getAttribute('data-source');
+        if (src === currentSourceFilter) {
+          btn.className = 'source-chip btn-pop bg-dopamine-mint text-dopamine-dark font-black text-xs sm:text-sm py-2 px-2 rounded-xl border-2 border-dopamine-dark shadow-pop-sm flex items-center justify-center gap-1';
+        } else {
+          btn.className = 'source-chip btn-pop bg-white text-dopamine-dark font-bold text-xs sm:text-sm py-2 px-2 rounded-xl border-2 border-dopamine-dark shadow-pop-sm hover:bg-slate-50 flex items-center justify-center gap-1';
+        }
+      });
+    }
+
+    // 更新第三層（本輪題數）按鈕高亮狀態
+    function updateBatchChipStyles() {
+      document.querySelectorAll('.batch-chip').forEach(btn => {
+        const bVal = btn.getAttribute('data-batch');
+        if (String(bVal) === String(customBatchSize)) {
+          btn.className = 'batch-chip btn-pop bg-dopamine-yellow text-dopamine-dark font-black text-xs sm:text-sm py-1.5 rounded-xl border-2 border-dopamine-dark';
+        } else {
+          btn.className = 'batch-chip btn-pop bg-white text-dopamine-dark font-bold text-xs sm:text-sm py-1.5 rounded-xl border-2 border-dopamine-dark hover:bg-slate-50';
+        }
+      });
+    }
+
+    // 將題目中的挖空字串轉為醒目的膠囊標籤
+    function formatQuestionHTML(rawSentence) {
+      return rawSentence.replace(/([A-Za-z-]+_[A-Za-z_]*)/g, (match) => {
+        return `<span class="inline-block bg-white px-2.5 py-0.5 rounded-xl border-2 border-dopamine-dark text-dopamine-blue font-black tracking-widest mx-1">${match}</span>`;
+      });
+    }
+
+    // 渲染當前題目
+    function renderCurrentQuestion() {
+      isChecked = false;
+      currentQuestionHintUsed = { col: false, mean: false };
+      feedbackCorrect.classList.add('hidden');
+      feedbackWrong.classList.add('hidden');
+      document.getElementById('collocation-hint-box').classList.add('hidden');
+      document.getElementById('meaning-hint-box').classList.add('hidden');
+
+      submitBtn.className = 'btn-pop col-span-2 bg-dopamine-mint text-dopamine-dark font-black text-lg sm:text-xl py-4 rounded-2xl border-2 border-dopamine-dark shadow-pop flex items-center justify-center gap-2';
+      submitBtnText.textContent = '送出答案';
+      submitBtnIcon.className = 'fa-solid fa-paper-plane';
+
+      if (activeDeck.length === 0) {
+        document.getElementById('source-badge-text').textContent = currentFilter === 'MISTAKE' ? '目前無符合條件的錯題 🎉' : '無符合條件的題目';
+        document.getElementById('question-text').innerHTML = currentFilter === 'MISTAKE'
+          ? '目前沒有符合此題源篩選的錯題喔！請點選上方其他課次或切換「📚 全部題源」開始挑戰 💪'
+          : '此篩選條件目前沒有題目，請切換其他課次或題源！';
+        document.getElementById('letter-clue-text').textContent = '';
+        document.getElementById('progress-current').textContent = '0';
+        document.getElementById('progress-total').textContent = '0';
+        document.getElementById('progress-bar').style.width = '0%';
+        answerInput.value = '';
+        answerInput.disabled = true;
+        return;
+      }
+
+      // 強制登入檢查：未登入前鎖定輸入框
+      answerInput.disabled = !studentUser.isLoggedIn;
+      const item = activeDeck[currentIndex];
+
+      document.getElementById('progress-current').textContent = currentIndex + 1;
+      document.getElementById('progress-total').textContent = activeDeck.length;
+      const pct = Math.max(4, Math.round(((currentIndex + 1) / activeDeck.length) * 100));
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+
+      document.getElementById('source-badge-text').textContent = item.src;
+      document.getElementById('question-text').innerHTML = formatQuestionHTML(item.q);
+      document.getElementById('collocation-hint-text').textContent = item.col;
+      document.getElementById('meaning-hint-text').textContent = `${item.mean}`;
+
+      const targetAns = item.ans;
+      const firstChar = targetAns[0];
+      const lastChar = targetAns[targetAns.length - 1];
+      document.getElementById('letter-clue-text').innerHTML =
+        `提示：字首 <strong class="text-dopamine-dark">${firstChar}</strong>、字尾 <strong class="text-dopamine-dark">${lastChar}</strong>（共 ${targetAns.length} 個字母）`;
+
+      answerInput.value = '';
+      typedLength.textContent = '已輸入：0 字';
+      if (studentUser.isLoggedIn) {
+        answerInput.focus();
+      }
+    }
+
+    // 顯示本輪完賽結算小卡片 (isEarlyExit 為 true 代表學生主動按「結束並儲存」)
+    function showRoundSummary(isEarlyExit = false) {
+      quizCardSection.classList.add('hidden');
+      roundSummaryCard.classList.remove('hidden');
+
+      const answeredInRound = roundAnswered;
+      const score = answeredInRound > 0 ? Math.round((roundCorrect / answeredInRound) * 100) : 0;
+
+      document.getElementById('summary-heading').textContent = isEarlyExit
+        ? `已提前結束並儲存（共作答 ${answeredInRound} 題）`
+        : `${activeDeck.length} 題完賽成績單`;
+      document.getElementById('summary-score').textContent = score;
+      document.getElementById('summary-correct-ratio').textContent = `${roundCorrect} / ${answeredInRound} 題`;
+      document.getElementById('summary-max-streak').textContent = `🔥 ${roundMaxStreak}`;
+
+      const studentTagEl = document.getElementById('summary-student-tag');
+      if (studentTagEl && studentUser.isLoggedIn) {
+        studentTagEl.textContent = `${studentUser.classNum}-${studentUser.seatNum} ${studentUser.name}`;
+      }
+
+      const fullPoolCount = getFullPool(currentFilter, currentSourceFilter).length;
+      const nextCount = getEffectiveBatchSize(fullPoolCount);
+      document.getElementById('btn-next-batch-text').textContent = customBatchSize === 'ALL'
+        ? '🚀 再戰全部題目（優先抽未練過題目）'
+        : `🚀 再戰 ${nextCount || customBatchSize} 題（優先抽未練過題目）`;
+
+      if (currentFilter === 'MISTAKE') {
+        document.getElementById('summary-pool-progress').textContent = '錯題特訓';
+        document.getElementById('summary-cycle-badge').textContent = isEarlyExit
+          ? '🏁 錯題特訓已提前儲存！'
+          : '🔥 錯題特訓完成！';
+      } else {
+        const fullPool = getFullPool(currentFilter, currentSourceFilter);
+        const scopeKey = `${currentFilter}_${currentSourceFilter}`;
+        const seenCount = (seenTracker[scopeKey] || []).length;
+        document.getElementById('summary-pool-progress').textContent = `${Math.min(seenCount, fullPool.length)} / ${fullPool.length}`;
+
+        if (seenCount >= fullPool.length) {
+          document.getElementById('summary-cycle-badge').textContent = '🏆 恭喜完成本範圍 100% 題庫！下輪將開啟新循環';
+          seenTracker[scopeKey] = [];
+          saveSeenTracker();
+        } else if (isEarlyExit) {
+          document.getElementById('summary-cycle-badge').textContent = '🏁 已儲存進度並結束本輪練習！';
+        } else if (cycleResetNotice) {
+          document.getElementById('summary-cycle-badge').textContent = '🔄 已開啟新一輪題庫循環！';
+        } else {
+          document.getElementById('summary-cycle-badge').textContent = `🎉 本輪 ${activeDeck.length} 題挑戰完成！`;
+        }
+      }
+
+      // 渲染本輪錯題清單
+      const mistakeListEl = document.getElementById('summary-mistake-list');
+      const mistakeBadgeEl = document.getElementById('summary-mistake-badge');
+      mistakeBadgeEl.textContent = `${roundMistakes.length} 題`;
+
+      if (roundMistakes.length === 0) {
+        mistakeListEl.innerHTML = `
+          <div class="w-full bg-emerald-100 border-2 border-emerald-700 text-emerald-950 font-black text-sm px-4 py-3 rounded-xl text-center">
+            🎯 太強了！本輪零失誤全對通過！
+          </div>
+        `;
+      } else {
+        mistakeListEl.innerHTML = roundMistakes.map(m => `
+          <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border-2 border-dopamine-dark text-xs sm:text-sm font-black">
+            <span class="text-rose-600">${m.ans}</span>
+            <span class="text-slate-500 font-bold">${m.mean}</span>
+          </span>
+        `).join('');
+      }
+
+      // 更新特訓錯題按鈕狀態
+      const totalMistakeBtn = document.getElementById('btn-summary-mistake-drill');
+      const totalMistakeCountEl = document.getElementById('summary-total-mistakes-count');
+      if (totalMistakeCountEl) totalMistakeCountEl.textContent = mistakes.length;
+      if (totalMistakeBtn) {
+        totalMistakeBtn.disabled = mistakes.length === 0;
+        totalMistakeBtn.classList.toggle('opacity-50', mistakes.length === 0);
+      }
+    }
+
+    // 切換至下一題或進入完賽結算卡
+    function goToNextQuestion() {
+      if (activeDeck.length === 0) return;
+      if (currentIndex + 1 >= activeDeck.length) {
+        showRoundSummary(false);
+        return;
+      }
+      currentIndex += 1;
+      renderCurrentQuestion();
+    }
+
+    // 標記該題已練習過 (供方案 A 智慧不重複抽題使用)
+    function markQuestionSeen(item) {
+      if (!item) return;
+      const lessons = ['ALL', item.lesson];
+      const srcs = ['ALL_SRC', item.sourceType];
+      lessons.forEach(l => {
+        srcs.forEach(s => {
+          const scopeKey = `${l}_${s}`;
+          if (!seenTracker[scopeKey]) seenTracker[scopeKey] = [];
+          if (!seenTracker[scopeKey].includes(item.id)) {
+            seenTracker[scopeKey].push(item.id);
+          }
+        });
+      });
+      saveSeenTracker();
+      updatePoolCoverageUI();
+    }
+
+    // 送出答案檢核 或 進入下一題
+    function handleSubmitOrNext() {
+      // 強制登入防護
+      if (!studentUser.isLoggedIn) {
+        document.getElementById('login-modal')?.classList.remove('hidden');
+        return;
+      }
+
+      if (activeDeck.length === 0) return;
+
+      if (isChecked) {
+        goToNextQuestion();
+        return;
+      }
+
+      const userVal = answerInput.value.trim();
+      if (!userVal) {
+        answerInput.focus();
+        return;
+      }
+
+      const item = activeDeck[currentIndex];
+      isChecked = true;
+
+      // 紀錄此題已考過
+      markQuestionSeen(item);
+
+      feedbackCorrect.classList.add('hidden');
+      feedbackWrong.classList.add('hidden');
+
+      const inflectionWarnEl = document.getElementById('inflection-warning-text');
+      if (inflectionWarnEl) inflectionWarnEl.classList.add('hidden');
+
+      // 嚴格比對句中實際詞形 item.ans（複數 -s、過去式 -ed、三單等必須完全符合才算對）
+      const isCorrect = userVal.toLowerCase() === item.ans.toLowerCase();
+
+      totalAnswered += 1;
+      roundAnswered += 1;
+
+      if (isCorrect) {
+        totalCorrect += 1;
+        roundCorrect += 1;
+        streak += 1;
+        if (streak > roundMaxStreak) roundMaxStreak = streak;
+        document.getElementById('streak-count').textContent = streak;
+        document.getElementById('correct-ans-display').textContent = item.ans;
+        document.getElementById('correct-translation-text').textContent = item.trans;
+        feedbackCorrect.classList.remove('hidden');
+      } else {
+        streak = 0;
+        document.getElementById('streak-count').textContent = '0';
+        document.getElementById('user-wrong-input').textContent = userVal;
+        document.getElementById('wrong-correct-ans').textContent = item.ans;
+        document.getElementById('wrong-translation-text').textContent = item.trans;
+
+        // 若學生輸入了原形單字但忘了加字尾變化，顯示專屬提醒
+        if (
+          inflectionWarnEl &&
+          item.ans.toLowerCase() !== item.word.toLowerCase() &&
+          userVal.toLowerCase() === item.word.toLowerCase()
+        ) {
+          const blankMatch = item.q.match(/[A-Za-z-]+_[A-Za-z_]*/);
+          const blankHint = blankMatch ? blankMatch[0] : item.ans;
+          inflectionWarnEl.textContent = `⚠️ 注意字尾變化！題目提示為「${blankHint}」，需填入詞形變化：${item.ans}`;
+          inflectionWarnEl.classList.remove('hidden');
+        }
+
+        feedbackWrong.classList.remove('hidden');
+
+        if (!roundMistakes.some(m => m.id === item.id)) {
+          roundMistakes.push(item);
+        }
+
+        const existing = mistakes.find(m => m.id === item.id);
+        if (existing) {
+          existing.count += 1;
+        } else {
+          mistakes.push({ ...item, count: 1 });
+        }
+        renderMistakeList();
+      }
+
+      updateFilterCountsUI();
+      updateStatsModalUI();
+
+      // 非同步傳送單題作答紀錄與彙整統計至 Google Apps Script 後台
+      sendRecordToGAS({
+        action: 'answer',
+        classNum: studentUser.classNum,
+        seatNum: studentUser.seatNum,
+        studentName: studentUser.name,
+        lesson: item.lesson,
+        questionId: item.id,
+        word: item.ans,
+        userInput: userVal,
+        isCorrect: isCorrect,
+        source: item.src,
+        usedCollocationHint: currentQuestionHintUsed.col,
+        usedMeaningHint: currentQuestionHintUsed.mean,
+        streak: streak,
+        totalAnswered: totalAnswered,
+        totalCorrect: totalCorrect,
+        mistakeWords: mistakes.map(m => `${m.ans}(${m.count})`).join(', ')
+      });
+
+      const isLastQuestion = currentIndex + 1 >= activeDeck.length;
+      submitBtn.className = 'btn-pop col-span-2 bg-dopamine-yellow text-dopamine-dark font-black text-lg sm:text-xl py-4 rounded-2xl border-2 border-dopamine-dark shadow-pop flex items-center justify-center gap-2';
+      submitBtnText.textContent = isLastQuestion ? '查看本輪成績 🏆' : '下一題';
+      submitBtnIcon.className = isLastQuestion ? 'fa-solid fa-trophy' : 'fa-solid fa-arrow-right';
+    }
+
+    // 更新彈窗內的統計數據
+    function updateStatsModalUI() {
+      const elAns = document.getElementById('stat-total-answered');
+      const elCor = document.getElementById('stat-total-correct');
+      if (elAns) elAns.textContent = totalAnswered;
+      if (elCor) elCor.textContent = totalCorrect;
+    }
+
+    // 傳送資料到 GAS 後台
+    async function sendRecordToGAS(payload) {
+      const syncIcon = document.getElementById('sync-status-icon');
+      const syncLabel = document.getElementById('stat-sync-label');
+
+      if (!studentUser.isLoggedIn) {
+        if (syncLabel) syncLabel.textContent = '請先登入以同步';
+        return;
+      }
+
+      if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('請替換')) {
+        if (syncLabel) syncLabel.textContent = '尚未設定 GAS 網址';
+        return;
+      }
+
+      try {
+        if (syncIcon) syncIcon.className = 'fa-solid fa-rotate fa-spin';
+        if (syncLabel) syncLabel.textContent = '雲端同步中...';
+
+        await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (syncIcon) syncIcon.className = 'fa-solid fa-cloud-arrow-up text-emerald-200';
+        if (syncLabel) syncLabel.textContent = '✅ 已同步至雲端';
+      } catch (err) {
+        if (syncIcon) syncIcon.className = 'fa-solid fa-triangle-exclamation text-amber-200';
+        if (syncLabel) syncLabel.textContent = '⚠️ 同步失敗';
+      }
+    }
+
+    // 渲染錯題本清單
+    function renderMistakeList() {
+      if (mistakeBadge) mistakeBadge.textContent = mistakes.length;
+      if (mistakeModalCount) mistakeModalCount.textContent = mistakes.length;
+      updateFilterCountsUI();
+
+      if (!mistakeListContainer) return;
+
+      if (mistakes.length === 0) {
+        mistakeListContainer.innerHTML = `<p class="text-center text-slate-500 font-bold py-8">目前還沒有錯題喔！繼續保持 💪</p>`;
+        return;
+      }
+
+      mistakeListContainer.innerHTML = mistakes.map((item, idx) => `
+        <div class="bg-white p-3.5 rounded-2xl border-2 border-dopamine-dark flex items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-extrabold text-dopamine-purple">${item.src}</span>
+            <p class="text-lg font-black text-dopamine-dark">${item.ans} <span class="text-sm font-bold text-slate-600">${item.mean}</span></p>
+            <p class="text-xs font-bold text-slate-500 line-clamp-1">${item.trans}</p>
+            <p class="text-xs font-bold text-rose-600 mt-0.5">錯誤次數：${item.count} 次</p>
+          </div>
+          <button type="button" data-mistake-idx="${idx}" class="btn-practice-single btn-pop shrink-0 bg-dopamine-yellow text-xs font-black px-3 py-2 rounded-xl border-2 border-dopamine-dark">
+            單獨重練
+          </button>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.btn-practice-single').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mIdx = parseInt(btn.getAttribute('data-mistake-idx'), 10);
+          activeDeck = [...mistakes];
+          currentFilter = 'MISTAKE';
+          currentSourceFilter = 'ALL_SRC';
+          updateFilterChipStyles();
+          updateSourceChipStyles();
+          currentIndex = mIdx;
+          quizCardSection.classList.remove('hidden');
+          roundSummaryCard.classList.add('hidden');
+          document.getElementById('mistake-modal')?.classList.add('hidden');
+          renderCurrentQuestion();
+        });
+      });
+    }
+
+    // 安全事件綁定輔助函數
+    function safeOn(id, event, handler) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener(event, handler);
+    }
+
+    answerInput.addEventListener('input', () => {
+      typedLength.textContent = `已輸入：${answerInput.value.trim().length} 字`;
+    });
+
+    clearBtn.addEventListener('click', () => {
+      answerInput.value = '';
+      typedLength.textContent = '已輸入：0 字';
+      if (studentUser.isLoggedIn) answerInput.focus();
+    });
+
+    safeOn('btn-hint-collocation', 'click', () => {
+      currentQuestionHintUsed.col = true;
+      document.getElementById('collocation-hint-box')?.classList.remove('hidden');
+    });
+
+    safeOn('btn-hint-meaning', 'click', () => {
+      currentQuestionHintUsed.mean = true;
+      document.getElementById('meaning-hint-box')?.classList.remove('hidden');
+    });
+
+    submitBtn.addEventListener('click', handleSubmitOrNext);
+    skipBtn.addEventListener('click', () => {
+      if (!studentUser.isLoggedIn) {
+        document.getElementById('login-modal')?.classList.remove('hidden');
+        return;
+      }
+      goToNextQuestion();
+    });
+
+    answerInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleSubmitOrNext();
+      }
+    });
+
+    // 第一層課次篩選事件
+    document.querySelectorAll('.filter-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filterType = btn.getAttribute('data-filter');
+        buildDeck(filterType, currentSourceFilter);
+      });
+    });
+
+    // 第二層題源篩選事件（全部題源 / 課本例句 / All in One）
+    document.querySelectorAll('.source-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const srcType = btn.getAttribute('data-source');
+        buildDeck(currentFilter, srcType);
+      });
+    });
+
+    // 第三層自訂題數事件（10 題 / 20 題 / 30 題 / 全部）
+    document.querySelectorAll('.batch-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const bVal = btn.getAttribute('data-batch');
+        customBatchSize = bVal === 'ALL' ? 'ALL' : Number(bVal);
+        buildDeck(currentFilter, currentSourceFilter);
+      });
+    });
+
+    // 結束並儲存按鈕：立即同步至 GAS 並顯示本輪結算卡
+    safeOn('btn-end-and-save', 'click', () => {
+      if (!studentUser.isLoggedIn) {
+        document.getElementById('login-modal')?.classList.remove('hidden');
+        return;
+      }
+
+      sendRecordToGAS({
+        action: 'finishAndSave',
+        classNum: studentUser.classNum,
+        seatNum: studentUser.seatNum,
+        studentName: studentUser.name,
+        totalAnswered: totalAnswered,
+        totalCorrect: totalCorrect,
+        streak: streak,
+        mistakeWords: mistakes.map(m => `${m.ans}(${m.count})`).join(', ')
+      });
+
+      showRoundSummary(true);
+    });
+
+    safeOn('btn-mistake-drawer', 'click', () => {
+      document.getElementById('mistake-modal')?.classList.remove('hidden');
+    });
+    safeOn('btn-close-mistake', 'click', () => {
+      document.getElementById('mistake-modal')?.classList.add('hidden');
+    });
+    safeOn('btn-start-mistake-drill', 'click', () => {
+      document.getElementById('mistake-modal')?.classList.add('hidden');
+      buildDeck('MISTAKE', currentSourceFilter);
+    });
+
+    // 完賽結算小卡片按鈕綁定
+    safeOn('btn-next-batch', 'click', () => {
+      buildDeck(currentFilter, currentSourceFilter);
+    });
+    safeOn('btn-summary-mistake-drill', 'click', () => {
+      if (mistakes.length > 0) {
+        buildDeck('MISTAKE', currentSourceFilter);
+      }
+    });
+    safeOn('btn-summary-switch-lesson', 'click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const filterBar = document.getElementById('filter-bar');
+      if (filterBar) {
+        filterBar.classList.add('ring-4', 'ring-dopamine-yellow', 'rounded-2xl');
+        setTimeout(() => filterBar.classList.remove('ring-4', 'ring-dopamine-yellow', 'rounded-2xl'), 1500);
+      }
+    });
+
+    safeOn('btn-user-profile', 'click', () => {
+      // 僅在已登入狀態才顯示關閉按鈕，強制未登入者完成登入
+      const closeBtn = document.getElementById('btn-close-login');
+      if (closeBtn) {
+        closeBtn.classList.toggle('hidden', !studentUser.isLoggedIn);
+      }
+      document.getElementById('login-modal')?.classList.remove('hidden');
+    });
+    safeOn('btn-close-login', 'click', () => {
+      if (!studentUser.isLoggedIn) return;
+      document.getElementById('login-modal')?.classList.add('hidden');
+    });
+
+    // 處理學生登入
+    safeOn('btn-confirm-login', 'click', () => {
+      const cNum = document.getElementById('login-class')?.value.trim();
+      const sNum = document.getElementById('login-seat')?.value.trim();
+      const sName = document.getElementById('login-student-name')?.value.trim();
+      const errMsg = document.getElementById('login-error-msg');
+
+      if (!cNum || !sNum || !sName) {
+        errMsg?.classList.remove('hidden');
+        return;
+      }
+
+      errMsg?.classList.add('hidden');
+      studentUser = {
+        classNum: cNum,
+        seatNum: sNum.padStart(2, '0'),
+        name: sName,
+        isLoggedIn: true
+      };
+
+      document.getElementById('user-status-text').textContent = `${studentUser.classNum}-${studentUser.seatNum} ${studentUser.name}`;
+      document.getElementById('sync-status-icon').className = 'fa-solid fa-circle-check text-emerald-200';
+      document.getElementById('btn-close-login')?.classList.remove('hidden');
+      document.getElementById('login-modal')?.classList.add('hidden');
+      answerInput.disabled = false;
+
+      sendRecordToGAS({
+        action: 'login',
+        classNum: studentUser.classNum,
+        seatNum: studentUser.seatNum,
+        studentName: studentUser.name,
+        totalAnswered: totalAnswered,
+        totalCorrect: totalCorrect,
+        streak: streak,
+        mistakeWords: mistakes.map(m => `${m.ans}(${m.count})`).join(', ')
+      });
+
+      answerInput.focus();
+    });
+
+    // 手動立即上傳成績摘要
+    safeOn('btn-manual-sync', 'click', () => {
+      const cNum = document.getElementById('login-class')?.value.trim();
+      const sNum = document.getElementById('login-seat')?.value.trim();
+      const sName = document.getElementById('login-student-name')?.value.trim();
+      const errMsg = document.getElementById('login-error-msg');
+
+      if (!cNum || !sNum || !sName) {
+        errMsg?.classList.remove('hidden');
+        return;
+      }
+
+      errMsg?.classList.add('hidden');
+      studentUser = {
+        classNum: cNum,
+        seatNum: sNum.padStart(2, '0'),
+        name: sName,
+        isLoggedIn: true
+      };
+      document.getElementById('user-status-text').textContent = `${studentUser.classNum}-${studentUser.seatNum} ${studentUser.name}`;
+      document.getElementById('btn-close-login')?.classList.remove('hidden');
+      answerInput.disabled = false;
+
+      sendRecordToGAS({
+        action: 'manualSync',
+        classNum: studentUser.classNum,
+        seatNum: studentUser.seatNum,
+        studentName: studentUser.name,
+        totalAnswered: totalAnswered,
+        totalCorrect: totalCorrect,
+        streak: streak,
+        mistakeWords: mistakes.map(m => `${m.ans}(${m.count})`).join(', ')
+      });
+    });
+
+    // 初始化載入全部隨機 151 題，並主動彈出登入視窗引導學生填寫班級座號
+    buildDeck('ALL', 'ALL_SRC');
+    document.getElementById('login-modal')?.classList.remove('hidden');
+  </script>
+</body>
+</html>
